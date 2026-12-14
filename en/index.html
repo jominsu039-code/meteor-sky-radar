@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14417c">
+<meta name="theme-color" content="#090e17">
 <title>Can I see meteors tonight? | Meteor shower and Milky Way reader</title>
 <meta name="description" content="Read tonight's sky for your location: cloud, moonlight and visibility, an observing grade and the best hours. Plus the 2026–27 shower calendar and dark sky sites in Korea.">
 <link rel="canonical" href="https://meteor-sky-radar.vercel.app/en/index.html">
@@ -20,124 +20,173 @@
 <meta name="google-adsense-account" content="ca-pub-9322237054308441">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9322237054308441" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314417c'/%3E%3Cpath d='M23 8.5L13.5 18' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='20' r='2.2' fill='%23ffffff'/%3E%3Ccircle cx='25' cy='6.5' r='1.2' fill='%23ffffff' opacity='.75'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090e17'/%3E%3Ccircle cx='16' cy='16' r='9.4' fill='none' stroke='%23e2b764' stroke-width='1.1' opacity='.85'/%3E%3Ccircle cx='16' cy='16' r='5.4' fill='none' stroke='%23e2b764' stroke-width='.7' opacity='.35'/%3E%3Cpath d='M16 16L23 9' stroke='%23e2b764' stroke-width='1.3'/%3E%3Ccircle cx='16' cy='16' r='1.7' fill='%23e2b764'/%3E%3Ccircle cx='10.5' cy='20' r='1.4' fill='%236ea8fe'/%3E%3C/svg%3E">
 <script src="/assets/astro.js" defer></script>
 <script src="/assets/data.js" defer></script>
+<script src="/assets/skydome.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Meteor Sky Radar", "url": "https://meteor-sky-radar.vercel.app/en/index.html", "inLanguage": "en", "description": "Read tonight's sky for your location: cloud, moonlight and visibility, an observing grade and the best hours. Plus the 2026–27 shower calendar and dark sky sites in Korea."}</script>
+<script src="/assets/ui.js" defer></script>
 <script src="/assets/radar.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="notice"><div class="wrap"><span>Live weather from <b>Open-Meteo</b> · showers from <b>IMO 2026/27</b></span><span>Scores are computed in your browser · updated 14 Dec 2026</span></div></div><header class="hdr">
+<div class="tele"><div class="wrap"><span><span class="tele__dot"></span><b>OBSERVING CONSOLE</b> · live weather from Open-Meteo · showers from IMO 2026/27</span><span class="tele__r"><span>Meeus Sun &amp; Moon</span><span>14 Dec 2026</span><span>computed in your browser</span></span></div></div><header class="hdr">
   <div class="wrap hdr__in">
-    <a class="hdr__brand" href="/en/index.html"><svg class="hdr__mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#14417c"/><path d="M17.5 6.5L10 14" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="15.5" r="1.7" fill="#fff"/><circle cx="18.5" cy="5" r=".9" fill="#fff" opacity=".7"/></svg>Meteor Sky Radar<span>유성우 레이더</span></a>
+    <a class="hdr__brand" href="/en/index.html"><svg class="hdr__mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3" fill="none" stroke="#e2b764" stroke-width="1.1" opacity=".9"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#e2b764" stroke-width=".6" opacity=".35"/><path d="M12 12L18.6 5.4" stroke="#e2b764" stroke-width="1.3"/><circle cx="12" cy="12" r="1.5" fill="#e2b764"/><circle cx="16.4" cy="16" r="1.3" fill="#6ea8fe"/><path d="M2.6 12h1.8M21.4 12h-1.8M12 2.6v1.8M12 21.4v-1.8" stroke="#e2b764" stroke-width=".9" opacity=".55"/></svg><span>Meteor Sky Radar<em>유성우 레이더</em></span></a>
     <nav class="hdr__nav" aria-label="Main menu"><a href="/en/index.html#readout">Sky reader</a><a href="/en/index.html#showers">Calendar</a><a href="/en/index.html#spots">Dark skies</a><a href="/en/guides/">Guides</a><a href="/en/about.html">About</a></nav>
-    <div class="hdr__lang"><a href="/index.html" hreflang="ko" lang="ko">KO</a><span class="on">EN</span></div>
+    <div class="hdr__tools">
+      <button class="rl" id="redmode" type="button" aria-pressed="false" aria-label="Night red-light mode (keeps only red light on screen)" title="Night red-light mode (keeps only red light on screen)">
+        <span class="rl__lamp" aria-hidden="true"></span><span class="rl__txt">RED</span><span class="rl__state">OFF</span>
+      </button>
+      <div class="hdr__lang"><a href="/index.html" hreflang="ko" lang="ko">KO</a><span class="on">EN</span></div>
+    </div>
   </div>
 </header>
 <main id="main">
 
-<section class="wrap intro">
-  <p class="intro__kicker">SKY READER · 2026–2027</p>
-  <h1>Can I see meteors tonight?</h1>
-  <p class="intro__dek">Choose a location and the reader pulls live cloud cover, precipitation, visibility and moonlight, then gives tonight's grade and best hours. The Geminids peak tonight at 23:00 KST and the Moon sets at 21:52.</p>
-  <div class="strip" id="strip">
-    <div class="strip__cell"><span class="strip__k">Tonight's score</span><div class="strip__v">—</div><span class="strip__s">calculating</span></div><div class="strip__cell"><span class="strip__k">Best window</span><div class="strip__v">—</div><span class="strip__s">—</span></div><div class="strip__cell"><span class="strip__k">Mean cloud</span><div class="strip__v">—</div><span class="strip__s">—</span></div><div class="strip__cell"><span class="strip__k">Moon lit</span><div class="strip__v">—</div><span class="strip__s">—</span></div>
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">SKY READER · 2026–2027</p>
+      <h1>Can I see meteors tonight?</h1>
+      <p class="hero__dek">Choose a location and the reader pulls live cloud cover, precipitation, visibility and moonlight, then gives tonight's grade and best hours. The Geminids peak tonight at 23:00 KST and the Moon sets at 21:52.</p>
+      <ul class="hero__facts">
+        <li>OPEN-METEO · 1H</li><li>IMO 2026/27</li><li>MEEUS · MOON &amp; SUN</li>
+        <li>NO STORED COORDS</li>
+      </ul>
+      <div class="strip" id="strip"><div class="strip__cell"><span class="strip__k">Tonight's score</span><div class="strip__v">—</div><span class="strip__s">calculating</span></div><div class="strip__cell"><span class="strip__k">Best window</span><div class="strip__v">—</div><span class="strip__s">—</span></div><div class="strip__cell"><span class="strip__k">Mean cloud</span><div class="strip__v">—</div><span class="strip__s">—</span></div><div class="strip__cell"><span class="strip__k">Moon lit</span><div class="strip__v">—</div><span class="strip__s">—</span></div></div>
+      <nav class="jump" aria-label="Sections"><a href="#readout"><b>01</b>Sky reader</a><a href="#showers"><b>02</b>Calendar</a><a href="#spots"><b>03</b>Dark skies</a><a href="#guides"><b>04</b>Guides</a></nav>
+      <ol class="steps3">
+        <li><b>01</b><span>Choose a site</span><em>A city list, or coordinates you type</em></li>
+        <li><b>02</b><span>Read the night</span><em>Cloud, moonlight and visibility into one score</em></li>
+        <li><b>03</b><span>Check the dome</span><em>Radiant, Moon and core by azimuth and altitude</em></li>
+      </ol>
+      <p class="hero__hint">Red-light mode keeps only red light on screen so your night vision survives.</p>
+    </div>
+    <aside class="hero__side">
+      <div class="dome" id="dome">
+        <div class="dome__bar"><span><b>SKY DOME</b> · tonight</span><span id="dome-time">14 Dec 2026 23:00</span></div>
+        <div class="dome__stage"><canvas id="dome-canvas" width="620" height="620" role="img" aria-label="Tonight's sky dome: azimuth and altitude chart with the shower radiant, Moon and galactic core"></canvas></div>
+        <div class="dome__read" id="dome-read"><div class="dread" data-row="radiant"><span class="dread__k">Radiant</span><b class="dread__v">—</b><span class="dread__n">Geminids · 23:00</span></div><div class="dread" data-row="moon"><span class="dread__k">Moon</span><b class="dread__v">—</b><span class="dread__n">lit · altitude</span></div><div class="dread" data-row="mw"><span class="dread__k">Core</span><b class="dread__v">—</b><span class="dread__n">altitude</span></div><div class="dread" data-row="best"><span class="dread__k">Best window</span><b class="dread__v">—</b><span class="dread__n">waiting</span></div></div>
+        <div class="dome__chartwrap">
+          <div class="dome__charthead"><span>Hourly observing fit</span>
+            <span class="legend"><span><i></i>Fit</span><span><i class="ln"></i>Cloud</span></span>
+          </div>
+          <canvas id="dome-chart" width="620" height="64" role="img" aria-label="Hourly observing fit"></canvas>
+        </div>
+        <div class="dome__foot"><span>AZ 0°=N · ALT 0–90°</span><span id="dome-live">Seoul</span></div>
+      </div>
+    </aside>
   </div>
-  <nav class="toolbar" aria-label="도구 이동"><a href="#readout">01 Sky reader</a><a href="#showers">02 Calendar</a><a href="#spots">03 Dark skies</a><a href="#guides">04 Guides</a><span class="toolbar__meta">2026-12-14</span></nav>
 </section>
 
-<section class="tool" id="readout">
+<section class="sec" id="readout">
   <div class="wrap">
-    <div class="tool__head">
-      <h2><span class="n">01</span> Tonight's observing reader</h2>
-      <p>Pick a site, press read, and get hourly cloud, moonlight and visibility with the best window. Coordinates work too.</p>
+    <div class="sechead">
+      <p class="sechead__n">01</p>
+      <div><h2>Tonight's observing reader</h2><p class="sechead__d">Pick a site, press read, and get hourly cloud, moonlight and visibility with the best window. Coordinates work too.</p></div>
+      <p class="sechead__meta">LIVE READER · OPEN-METEO</p>
     </div>
-    <div class="tool__grid">
-      <form class="form" id="readout-form" onsubmit="return false">
-        <div class="field full">
-          <label for="loc">Location</label>
-          <select id="loc"><optgroup label="Seoul metro"><option value="37.5665,126.9780" data-name="Seoul">Seoul</option><option value="37.4563,126.7052" data-name="Incheon">Incheon</option><option value="37.2636,127.0286" data-name="Suwon">Suwon</option><option value="37.9920,127.4700" data-name="Hwaak Tunnel, Gapyeong">Hwaak Tunnel, Gapyeong</option></optgroup><optgroup label="Gangwon"><option value="37.8813,127.7300" data-name="Chuncheon">Chuncheon</option><option value="37.7519,128.8761" data-name="Gangneung">Gangneung</option><option value="37.3422,127.9202" data-name="Wonju">Wonju</option><option value="37.6000,128.5560" data-name="Anbandegi, Pyeongchang">Anbandegi, Pyeongchang</option><option value="37.6167,128.0167" data-name="Taegisan, Hoengseong">Taegisan, Hoengseong</option><option value="37.2050,128.8360" data-name="Manhangjae, Jeongseon">Manhangjae, Jeongseon</option><option value="37.9400,128.2500" data-name="Bangtaesan, Inje">Bangtaesan, Inje</option><option value="37.1836,128.4617" data-name="Yeongwol">Yeongwol</option></optgroup><optgroup label="Chungcheong"><option value="36.3504,127.3845" data-name="Daejeon">Daejeon</option><option value="36.6424,127.4890" data-name="Cheongju">Cheongju</option><option value="36.4800,127.2900" data-name="Sejong">Sejong</option><option value="36.9845,128.3655" data-name="Danyang">Danyang</option></optgroup><optgroup label="Gyeongsang"><option value="35.1796,129.0756" data-name="Busan">Busan</option><option value="35.8714,128.6014" data-name="Daegu">Daegu</option><option value="35.5384,129.3114" data-name="Ulsan">Ulsan</option><option value="36.0190,129.3435" data-name="Pohang">Pohang</option><option value="35.2280,128.6811" data-name="Changwon">Changwon</option><option value="37.0400,128.9200" data-name="Cheongoksan, Bonghwa">Cheongoksan, Bonghwa</option></optgroup><optgroup label="Jeolla"><option value="35.1595,126.8526" data-name="Gwangju">Gwangju</option><option value="35.8242,127.1480" data-name="Jeonju">Jeonju</option><option value="34.8118,126.3922" data-name="Mokpo">Mokpo</option><option value="36.7500,129.0500" data-name="Yeongyang Firefly Astro Park">Yeongyang Firefly Astro Park</option></optgroup><optgroup label="Jeju"><option value="33.4996,126.5312" data-name="Jeju City">Jeju City</option><option value="33.3600,126.4700" data-name="1100 Highland, Seogwipo">1100 Highland, Seogwipo</option><option value="33.3700,126.3500" data-name="Saebyeol Oreum">Saebyeol Oreum</option></optgroup><optgroup label="Worldwide"><option value="35.6762,139.6503" data-name="Tokyo">Tokyo</option><option value="34.6937,135.5023" data-name="Osaka">Osaka</option><option value="25.0330,121.5654" data-name="Taipei">Taipei</option><option value="1.3521,103.8198" data-name="Singapore">Singapore</option><option value="-33.8688,151.2093" data-name="Sydney">Sydney</option><option value="-36.8485,174.7633" data-name="Auckland">Auckland</option><option value="51.5074,-0.1278" data-name="London">London</option><option value="48.8566,2.3522" data-name="Paris">Paris</option><option value="40.7128,-74.0060" data-name="New York">New York</option><option value="34.0522,-118.2437" data-name="Los Angeles">Los Angeles</option><option value="21.3069,-157.8583" data-name="Honolulu">Honolulu</option><option value="25.2048,55.2708" data-name="Dubai">Dubai</option><option value="-33.9249,18.4241" data-name="Cape Town">Cape Town</option><option value="-33.4489,-70.6693" data-name="Santiago">Santiago</option></optgroup><option value="custom">Coordinates</option></select>
-        </div>
-        <div class="field field--coord full" id="coord-box">
-          <label for="lat">Latitude / Longitude</label>
-          <div class="form" style="gap:10px">
-            <input type="number" id="lat" step="0.0001" min="-90" max="90" inputmode="decimal" placeholder="37.5665">
-            <input type="number" id="lon" step="0.0001" min="-180" max="180" inputmode="decimal" placeholder="126.9780">
+    <div class="work">
+      <form class="panel" id="readout-form" onsubmit="return false">
+        <div class="panel__bar"><b>Input</b><span>SITE · NIGHT</span></div>
+        <div class="panel__body form">
+          <div class="field">
+            <label for="loc">Location</label>
+            <select id="loc"><optgroup label="Seoul metro"><option value="37.5665,126.9780" data-name="Seoul">Seoul</option><option value="37.4563,126.7052" data-name="Incheon">Incheon</option><option value="37.2636,127.0286" data-name="Suwon">Suwon</option><option value="37.9920,127.4700" data-name="Hwaak Tunnel, Gapyeong">Hwaak Tunnel, Gapyeong</option></optgroup><optgroup label="Gangwon"><option value="37.8813,127.7300" data-name="Chuncheon">Chuncheon</option><option value="37.7519,128.8761" data-name="Gangneung">Gangneung</option><option value="37.3422,127.9202" data-name="Wonju">Wonju</option><option value="37.6000,128.5560" data-name="Anbandegi, Pyeongchang">Anbandegi, Pyeongchang</option><option value="37.6167,128.0167" data-name="Taegisan, Hoengseong">Taegisan, Hoengseong</option><option value="37.2050,128.8360" data-name="Manhangjae, Jeongseon">Manhangjae, Jeongseon</option><option value="37.9400,128.2500" data-name="Bangtaesan, Inje">Bangtaesan, Inje</option><option value="37.1836,128.4617" data-name="Yeongwol">Yeongwol</option></optgroup><optgroup label="Chungcheong"><option value="36.3504,127.3845" data-name="Daejeon">Daejeon</option><option value="36.6424,127.4890" data-name="Cheongju">Cheongju</option><option value="36.4800,127.2900" data-name="Sejong">Sejong</option><option value="36.9845,128.3655" data-name="Danyang">Danyang</option></optgroup><optgroup label="Gyeongsang"><option value="35.1796,129.0756" data-name="Busan">Busan</option><option value="35.8714,128.6014" data-name="Daegu">Daegu</option><option value="35.5384,129.3114" data-name="Ulsan">Ulsan</option><option value="36.0190,129.3435" data-name="Pohang">Pohang</option><option value="35.2280,128.6811" data-name="Changwon">Changwon</option><option value="37.0400,128.9200" data-name="Cheongoksan, Bonghwa">Cheongoksan, Bonghwa</option></optgroup><optgroup label="Jeolla"><option value="35.1595,126.8526" data-name="Gwangju">Gwangju</option><option value="35.8242,127.1480" data-name="Jeonju">Jeonju</option><option value="34.8118,126.3922" data-name="Mokpo">Mokpo</option><option value="36.7500,129.0500" data-name="Yeongyang Firefly Astro Park">Yeongyang Firefly Astro Park</option></optgroup><optgroup label="Jeju"><option value="33.4996,126.5312" data-name="Jeju City">Jeju City</option><option value="33.3600,126.4700" data-name="1100 Highland, Seogwipo">1100 Highland, Seogwipo</option><option value="33.3700,126.3500" data-name="Saebyeol Oreum">Saebyeol Oreum</option></optgroup><optgroup label="Worldwide"><option value="35.6762,139.6503" data-name="Tokyo">Tokyo</option><option value="34.6937,135.5023" data-name="Osaka">Osaka</option><option value="25.0330,121.5654" data-name="Taipei">Taipei</option><option value="1.3521,103.8198" data-name="Singapore">Singapore</option><option value="-33.8688,151.2093" data-name="Sydney">Sydney</option><option value="-36.8485,174.7633" data-name="Auckland">Auckland</option><option value="51.5074,-0.1278" data-name="London">London</option><option value="48.8566,2.3522" data-name="Paris">Paris</option><option value="40.7128,-74.0060" data-name="New York">New York</option><option value="34.0522,-118.2437" data-name="Los Angeles">Los Angeles</option><option value="21.3069,-157.8583" data-name="Honolulu">Honolulu</option><option value="25.2048,55.2708" data-name="Dubai">Dubai</option><option value="-33.9249,18.4241" data-name="Cape Town">Cape Town</option><option value="-33.4489,-70.6693" data-name="Santiago">Santiago</option></optgroup><option value="custom">Coordinates</option></select>
           </div>
-        </div>
-        <div class="field full">
-          <label>Night</label>
-          <div class="seg">
-            <label><input type="radio" name="night" value="0" checked><span>Tonight</span></label>
-            <label><input type="radio" name="night" value="1"><span>Tomorrow</span></label>
+          <div class="field field--coord" id="coord-box">
+            <label for="lat">Latitude / Longitude</label>
+            <div class="form form--2" style="gap:8px">
+              <input type="number" id="lat" step="0.0001" min="-90" max="90" inputmode="decimal" placeholder="37.5665" aria-label="Latitude">
+              <input type="number" id="lon" step="0.0001" min="-180" max="180" inputmode="decimal" placeholder="126.9780" aria-label="Longitude">
+            </div>
           </div>
+          <div class="field">
+            <span class="field__k">Night</span>
+            <div class="seg">
+              <label><input type="radio" name="night" value="0" checked><span>Tonight</span></label>
+              <label><input type="radio" name="night" value="1"><span>Tomorrow</span></label>
+            </div>
+          </div>
+          <div class="form__actions">
+            <button class="btn" type="submit" id="run">Read the sky</button>
+            <button class="btn btn--ghost" type="button" id="geo">Use my location</button>
+          </div>
+          <p class="form__note">Coordinates are never stored on a server; only the weather lookup is sent to the API.</p>
         </div>
-        <div class="form__actions">
-          <button class="btn" type="submit" id="run">Read the sky</button>
-          <button class="btn btn--ghost" type="button" id="geo">Use my location</button>
-        </div>
-        <p class="form__note">Coordinates are never stored on a server; only the weather lookup is sent to the API.</p>
       </form>
       <div>
         <div id="out"><div class="out out--empty">Loading weather data…</div></div>
         <div id="hours"></div>
-        <details class="mt-2" style="border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--bg2)">
-          <summary style="cursor:pointer;font-weight:600;font-size:.88rem">How the score works</summary>
-          <p class="small muted" style="margin-top:8px">Weighted 100-point scale: cloud 70%, moonlight 12%, precipitation 10%, visibility 8%, with a 0.7 multiplier once cloud passes 70%. 70+ excellent, 45–69 fair, 44 or less poor. A Moon above the horizon costs up to 75% of the moonlight weight.</p>
+        <p class="tbl-hint">Swipe the table sideways.</p>
+        <details class="fold mt-2">
+          <summary>How the score works</summary>
+          <p>Weighted 100-point scale: cloud 70%, moonlight 12%, precipitation 10%, visibility 8%, with a 0.7 multiplier once cloud passes 70%. 70+ excellent, 45–69 fair, 44 or less poor. A Moon above the horizon costs up to 75% of the moonlight weight.</p>
         </details>
       </div>
     </div>
   </div>
 </section>
 
-<section class="tool tool--grey" id="showers">
+<section class="sec sec--alt" id="showers">
   <div class="wrap">
-    <div class="tool__head">
-      <h2><span class="n">02</span> Meteor shower calendar 2026–2027</h2>
-      <p>Peak times and ZHR from the International Meteor Organization. Radiant altitude and moon illumination are computed for the selected location; times shown are local to it.</p>
+    <div class="sechead">
+      <p class="sechead__n">02</p>
+      <div><h2>Meteor shower calendar 2026–2027</h2><p class="sechead__d">Peak times and ZHR from the International Meteor Organization. Radiant altitude and moon illumination are computed for the selected location; times shown are local to it.</p></div>
+      <p class="sechead__meta">IMO 2026 / 2027</p>
     </div>
     <div id="countdown"></div>
-    <div class="table-wrap">
-      <table aria-label="Meteor shower calendar 2026–2027">
-        <thead><tr><th>Shower</th><th>Active</th><th>Peak</th><th>ZHR</th><th>Radiant at 23:00</th><th>Moon at peak</th></tr></thead>
-        <tbody id="showers-body"><tr><th scope="row"><span class="nowrap">Geminids</span><span class="idx__desc">Gemini · 004 GEM</span></th><td class="nowrap">Dec 4–20</td><td class="nowrap">14 Dec 23:00 KST</td><td class="n">150</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Ursids</span><span class="idx__desc">Ursa Minor · 015 URS</span></th><td class="nowrap">Dec 17–26</td><td class="nowrap">23 Dec 07:00 KST</td><td class="n">10</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Quadrantids</span><span class="idx__desc">southern Boötes (old Quadrans) · 010 QUA</span></th><td class="nowrap">Dec 28–Jan 12</td><td class="nowrap">04 Jan 12:25 KST</td><td class="n">80 (60–200)</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Lyrids</span><span class="idx__desc">Lyra · 006 LYR</span></th><td class="nowrap">Apr 14–30</td><td class="nowrap">23 Apr 10:40 KST</td><td class="n">18</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Eta Aquariids</span><span class="idx__desc">Aquarius · 031 ETA</span></th><td class="nowrap">Apr 19–May 28</td><td class="nowrap">06 May 18:00 KST</td><td class="n">50 (40–80)</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Southern Delta Aquariids</span><span class="idx__desc">Aquarius · 005 SDA</span></th><td class="nowrap">Jul 12–Aug 23</td><td class="nowrap">31 Jul KST</td><td class="n">25</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Perseids</span><span class="idx__desc">Perseus · 007 PER</span></th><td class="nowrap">Jul 17–Aug 24</td><td class="nowrap">13 Aug 18:00 KST</td><td class="n">110+</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Orionids</span><span class="idx__desc">Orion · 008 ORI</span></th><td class="nowrap">Oct 2–Nov 7</td><td class="nowrap">22 Oct KST</td><td class="n">20</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Leonids</span><span class="idx__desc">Leo · 013 LEO</span></th><td class="nowrap">Nov 6–30</td><td class="nowrap">18 Nov 15:00 KST</td><td class="n">15</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Geminids 2027</span><span class="idx__desc">Gemini · 004 GEM</span></th><td class="nowrap">Dec 4–20</td><td class="nowrap">15 Dec 05:00 KST</td><td class="n">150</td><td class="nowrap">—</td><td class="nowrap">—</td></tr></tbody>
-      </table>
+    <div class="panel">
+      <div class="panel__bar"><b>Shower calendar</b><span>radiant and moon for the chosen site</span></div>
+      <div class="table-wrap" style="border:0">
+        <table aria-label="Meteor shower calendar 2026–2027">
+          <thead><tr><th>Shower</th><th>Active</th><th>Peak</th><th>ZHR</th><th>Radiant at 23:00</th><th>Moon at peak</th></tr></thead>
+          <tbody id="showers-body"><tr><th scope="row"><span class="nowrap">Geminids</span><span class="idx__desc">Gemini · 004 GEM</span></th><td class="nowrap">Dec 4–20</td><td class="nowrap">14 Dec 23:00 KST</td><td class="n">150</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Ursids</span><span class="idx__desc">Ursa Minor · 015 URS</span></th><td class="nowrap">Dec 17–26</td><td class="nowrap">23 Dec 07:00 KST</td><td class="n">10</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Quadrantids</span><span class="idx__desc">southern Boötes (old Quadrans) · 010 QUA</span></th><td class="nowrap">Dec 28–Jan 12</td><td class="nowrap">04 Jan 12:25 KST</td><td class="n">80 (60–200)</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Lyrids</span><span class="idx__desc">Lyra · 006 LYR</span></th><td class="nowrap">Apr 14–30</td><td class="nowrap">23 Apr 10:40 KST</td><td class="n">18</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Eta Aquariids</span><span class="idx__desc">Aquarius · 031 ETA</span></th><td class="nowrap">Apr 19–May 28</td><td class="nowrap">06 May 18:00 KST</td><td class="n">50 (40–80)</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Southern Delta Aquariids</span><span class="idx__desc">Aquarius · 005 SDA</span></th><td class="nowrap">Jul 12–Aug 23</td><td class="nowrap">31 Jul KST</td><td class="n">25</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Perseids</span><span class="idx__desc">Perseus · 007 PER</span></th><td class="nowrap">Jul 17–Aug 24</td><td class="nowrap">13 Aug 18:00 KST</td><td class="n">110+</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Orionids</span><span class="idx__desc">Orion · 008 ORI</span></th><td class="nowrap">Oct 2–Nov 7</td><td class="nowrap">22 Oct KST</td><td class="n">20</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Leonids</span><span class="idx__desc">Leo · 013 LEO</span></th><td class="nowrap">Nov 6–30</td><td class="nowrap">18 Nov 15:00 KST</td><td class="n">15</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">Geminids 2027</span><span class="idx__desc">Gemini · 004 GEM</span></th><td class="nowrap">Dec 4–20</td><td class="nowrap">15 Dec 05:00 KST</td><td class="n">150</td><td class="nowrap">—</td><td class="nowrap">—</td></tr></tbody>
+        </table>
+      </div>
     </div>
     <p class="note mt-2">Source: IMO 2026/2027 Meteor Shower Calendar. Moon illumination and radiant altitude are computed on this site. Peak times are given in UT and shown here in KST until a location is chosen.</p>
   </div>
 </section>
 
-<section class="tool" id="spots">
+<section class="sec" id="spots">
   <div class="wrap">
-    <div class="tool__head">
-      <h2><span class="n">03</span> Dark sky sites</h2>
-      <p>Drive times, altitude and expected Bortle class. The button on each row loads those coordinates into the reader.</p>
+    <div class="sechead">
+      <p class="sechead__n">03</p>
+      <div><h2>Dark sky sites</h2><p class="sechead__d">Drive times, altitude and expected Bortle class. The button on each row loads those coordinates into the reader.</p></div>
+      <p class="sechead__meta">BORTLE 2–5 · KR</p>
     </div>
     <div class="chips" id="spots-filter"><button class="chip" type="button" data-filter="all" aria-pressed="true">All</button><button class="chip" type="button" data-filter="수도권" aria-pressed="false">Seoul</button><button class="chip" type="button" data-filter="강원" aria-pressed="false">Gangwon</button><button class="chip" type="button" data-filter="충청" aria-pressed="false">Chungcheong</button><button class="chip" type="button" data-filter="경상" aria-pressed="false">Gyeongsang</button><button class="chip" type="button" data-filter="전라" aria-pressed="false">Jeolla</button><button class="chip" type="button" data-filter="제주" aria-pressed="false">Jeju</button><span class="badge" id="spots-count" style="margin-left:6px">8 spots</span></div>
-    <div class="table-wrap">
-      <table aria-label="Dark sky sites">
-        <thead><tr><th>Site</th><th>Altitude</th><th>Bortle</th><th>Drive</th><th>Notes</th><th></th></tr></thead>
-        <tbody id="spots-body"><tr data-region="강원"><th scope="row">Anbandegi<span class="idx__desc">Pyeongchang, Gangwon</span></th><td class="nowrap">1,100m</td><td class="nowrap">3~4</td><td class="nowrap">about 2h 40m from Seoul</td><td><span class="small">High cabbage fields on the Daegwallyeong ridge. The eastern horizon is completely open, ideal when a radiant rises over it.</span><br><span class="small muted">Vehicle access and parking are restricted in peak summer. Stay out of the crop fields and use marked parking. Winter wind is brutal.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.6" data-use-lon="128.556" data-use-name="Anbandegi">Read this spot</button></td></tr><tr data-region="강원"><th scope="row">Taegisan<span class="idx__desc">Hoengseong, Gangwon</span></th><td class="nowrap">1,261m</td><td class="nowrap">3</td><td class="nowrap">about 2h 20m from Seoul</td><td><span class="small">You can drive almost to the summit, and the south-western sky is wide open — useful after midnight for the winter showers.</span><br><span class="small muted">Mobile signal is weak at the top. The road ices in winter; avoid it without AWD.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.6167" data-use-lon="128.0167" data-use-name="Taegisan">Read this spot</button></td></tr><tr data-region="강원"><th scope="row">Manhangjae<span class="idx__desc">Jeongseon, Gangwon</span></th><td class="nowrap">1,330m</td><td class="nowrap">3</td><td class="nowrap">about 3h 10m from Seoul</td><td><span class="small">The highest paved pass in Korea. No towns nearby, so the sky is genuinely dark; a well-known summer Milky Way destination.</span><br><span class="small muted">Fog and dew are common at night. Scout the pass road in daylight if you are not used to mountain driving.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.205" data-use-lon="128.836" data-use-name="Manhangjae">Read this spot</button></td></tr><tr data-region="강원"><th scope="row">Bangtaesan Forest<span class="idx__desc">Inje, Gangwon</span></th><td class="nowrap">~800m</td><td class="nowrap">3</td><td class="nowrap">about 2h 30m from Seoul</td><td><span class="small">One of the few dark sites with accommodation on site — practical for families who want to observe until dawn and sleep.</span><br><span class="small muted">Reservation only, with set gate hours. Confirm night access before booking.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.94" data-use-lon="128.25" data-use-name="Bangtaesan Forest">Read this spot</button></td></tr><tr data-region="경북"><th scope="row">Yeongyang Firefly Astro Park<span class="idx__desc">Yeongyang, Gyeongbuk</span></th><td class="nowrap">~700m</td><td class="nowrap">2~3</td><td class="nowrap">about 3h 40m from Seoul</td><td><span class="small">Among the darkest skies in Korea, with a public observatory and telescope programmes if you have no gear.</span><br><span class="small muted">Programmes are booked in advance and often cancelled for weather; peak nights sell out.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="36.75" data-use-lon="129.05" data-use-name="Yeongyang Firefly Astro Park">Read this spot</button></td></tr><tr data-region="경기"><th scope="row">Hwaak Tunnel Rest Area<span class="idx__desc">Gapyeong, Gyeonggi</span></th><td class="nowrap">~700m</td><td class="nowrap">4~5</td><td class="nowrap">about 1h 40m from Seoul</td><td><span class="small">The quickest mountain sky from Seoul. Not truly dark, but far better than the city — fine for a first attempt.</span><br><span class="small muted">Roadside, so passing headlights intrude. Set the tripod inside the guardrail.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.992" data-use-lon="127.47" data-use-name="Hwaak Tunnel Rest Area">Read this spot</button></td></tr><tr data-region="제주"><th scope="row">1100 Highland Wetland<span class="idx__desc">Seogwipo, Jeju</span></th><td class="nowrap">1,100m</td><td class="nowrap">4</td><td class="nowrap">about 40m from Jeju airport</td><td><span class="small">Mid-slope on Hallasan with an open southern horizon to the sea — good for radiants that rise in the south.</span><br><span class="small muted">The car park sometimes closes at night. It is a protected wetland; stay on the trail.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="33.36" data-use-lon="126.47" data-use-name="1100 Highland Wetland">Read this spot</button></td></tr><tr data-region="제주"><th scope="row">Saebyeol Oreum<span class="idx__desc">Aewol, Jeju</span></th><td class="nowrap">519m</td><td class="nowrap">4~5</td><td class="nowrap">about 40m from Jeju airport</td><td><span class="small">A 20-minute walk to a 360° summit sky, and the easiest dark site to reach without a car.</span><br><span class="small muted">Use a mat to protect the grass, and bring windproof layers.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="33.37" data-use-lon="126.35" data-use-name="Saebyeol Oreum">Read this spot</button></td></tr></tbody>
-      </table>
+    <div class="panel">
+      <div class="table-wrap" style="border:0">
+        <table aria-label="Dark sky sites">
+          <thead><tr><th>Site</th><th>Altitude</th><th>Bortle</th><th>Drive</th><th>Notes</th><th></th></tr></thead>
+          <tbody id="spots-body"><tr data-region="강원"><th scope="row">Anbandegi<span class="idx__desc">Pyeongchang, Gangwon</span></th><td class="nowrap">1,100m</td><td class="nowrap">3~4</td><td class="nowrap">about 2h 40m from Seoul</td><td><span class="small">High cabbage fields on the Daegwallyeong ridge. The eastern horizon is completely open, ideal when a radiant rises over it.</span><br><span class="small muted">Vehicle access and parking are restricted in peak summer. Stay out of the crop fields and use marked parking. Winter wind is brutal.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.6" data-use-lon="128.556" data-use-name="Anbandegi">Read this spot</button></td></tr><tr data-region="강원"><th scope="row">Taegisan<span class="idx__desc">Hoengseong, Gangwon</span></th><td class="nowrap">1,261m</td><td class="nowrap">3</td><td class="nowrap">about 2h 20m from Seoul</td><td><span class="small">You can drive almost to the summit, and the south-western sky is wide open — useful after midnight for the winter showers.</span><br><span class="small muted">Mobile signal is weak at the top. The road ices in winter; avoid it without AWD.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.6167" data-use-lon="128.0167" data-use-name="Taegisan">Read this spot</button></td></tr><tr data-region="강원"><th scope="row">Manhangjae<span class="idx__desc">Jeongseon, Gangwon</span></th><td class="nowrap">1,330m</td><td class="nowrap">3</td><td class="nowrap">about 3h 10m from Seoul</td><td><span class="small">The highest paved pass in Korea. No towns nearby, so the sky is genuinely dark; a well-known summer Milky Way destination.</span><br><span class="small muted">Fog and dew are common at night. Scout the pass road in daylight if you are not used to mountain driving.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.205" data-use-lon="128.836" data-use-name="Manhangjae">Read this spot</button></td></tr><tr data-region="강원"><th scope="row">Bangtaesan Forest<span class="idx__desc">Inje, Gangwon</span></th><td class="nowrap">~800m</td><td class="nowrap">3</td><td class="nowrap">about 2h 30m from Seoul</td><td><span class="small">One of the few dark sites with accommodation on site — practical for families who want to observe until dawn and sleep.</span><br><span class="small muted">Reservation only, with set gate hours. Confirm night access before booking.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.94" data-use-lon="128.25" data-use-name="Bangtaesan Forest">Read this spot</button></td></tr><tr data-region="경북"><th scope="row">Yeongyang Firefly Astro Park<span class="idx__desc">Yeongyang, Gyeongbuk</span></th><td class="nowrap">~700m</td><td class="nowrap">2~3</td><td class="nowrap">about 3h 40m from Seoul</td><td><span class="small">Among the darkest skies in Korea, with a public observatory and telescope programmes if you have no gear.</span><br><span class="small muted">Programmes are booked in advance and often cancelled for weather; peak nights sell out.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="36.75" data-use-lon="129.05" data-use-name="Yeongyang Firefly Astro Park">Read this spot</button></td></tr><tr data-region="경기"><th scope="row">Hwaak Tunnel Rest Area<span class="idx__desc">Gapyeong, Gyeonggi</span></th><td class="nowrap">~700m</td><td class="nowrap">4~5</td><td class="nowrap">about 1h 40m from Seoul</td><td><span class="small">The quickest mountain sky from Seoul. Not truly dark, but far better than the city — fine for a first attempt.</span><br><span class="small muted">Roadside, so passing headlights intrude. Set the tripod inside the guardrail.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.992" data-use-lon="127.47" data-use-name="Hwaak Tunnel Rest Area">Read this spot</button></td></tr><tr data-region="제주"><th scope="row">1100 Highland Wetland<span class="idx__desc">Seogwipo, Jeju</span></th><td class="nowrap">1,100m</td><td class="nowrap">4</td><td class="nowrap">about 40m from Jeju airport</td><td><span class="small">Mid-slope on Hallasan with an open southern horizon to the sea — good for radiants that rise in the south.</span><br><span class="small muted">The car park sometimes closes at night. It is a protected wetland; stay on the trail.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="33.36" data-use-lon="126.47" data-use-name="1100 Highland Wetland">Read this spot</button></td></tr><tr data-region="제주"><th scope="row">Saebyeol Oreum<span class="idx__desc">Aewol, Jeju</span></th><td class="nowrap">519m</td><td class="nowrap">4~5</td><td class="nowrap">about 40m from Jeju airport</td><td><span class="small">A 20-minute walk to a 360° summit sky, and the easiest dark site to reach without a car.</span><br><span class="small muted">Use a mat to protect the grass, and bring windproof layers.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="33.37" data-use-lon="126.35" data-use-name="Saebyeol Oreum">Read this spot</button></td></tr></tbody>
+        </table>
+      </div>
     </div>
+    <p class="tbl-hint">Swipe the table sideways.</p>
     <p class="note mt-2">Altitude and Bortle are estimates; drive times are from Gangnam, Seoul. Coordinates are approximate, for weather lookup.</p>
-    <h3 class="mt-3" style="font-size:1rem">Dark skies worldwide</h3>
-    <p class="note">If you are travelling, look for an International Dark Sky Reserve.</p>
-    <div class="table-wrap">
-      <table aria-label="Dark skies worldwide">
-        <thead><tr><th>Site</th><th>Bortle</th><th>Season</th><th>Why</th></tr></thead>
-        <tbody><tr><th scope="row">Aoraki Mackenzie<span class="idx__desc">New Zealand</span></th><td class="nowrap">1~2</td><td class="nowrap">Apr–Sep</td><td><span class="small">The world's largest dark sky reserve, with the Southern Cross and Magellanic Clouds.</span></td></tr><tr><th scope="row">Atacama Desert<span class="idx__desc">Chile</span></th><td class="nowrap">1</td><td class="nowrap">year-round</td><td><span class="small">The driest, clearest sky on Earth and home to major observatories.</span></td></tr><tr><th scope="row">NamibRand<span class="idx__desc">Namibia</span></th><td class="nowrap">1</td><td class="nowrap">May–Oct</td><td><span class="small">Africa's first dark sky reserve, with almost no artificial light for a hundred kilometres.</span></td></tr><tr><th scope="row">Jasper<span class="idx__desc">Canada</span></th><td class="nowrap">1~2</td><td class="nowrap">Aug–Mar</td><td><span class="small">A dark sky preserve in the Rockies where aurora and meteors can share the sky.</span></td></tr><tr><th scope="row">Big Bend<span class="idx__desc">USA</span></th><td class="nowrap">2</td><td class="nowrap">Oct–Apr</td><td><span class="small">A Texas desert national park; summers are too hot, so the season runs through winter.</span></td></tr><tr><th scope="row">La Palma<span class="idx__desc">Spain</span></th><td class="nowrap">2~3</td><td class="nowrap">May–Sep</td><td><span class="small">The observatory island of the Canaries — the most accessible first-class sky in Europe.</span></td></tr><tr><th scope="row">Warrumbungle<span class="idx__desc">Australia</span></th><td class="nowrap">1~2</td><td class="nowrap">Apr–Sep</td><td><span class="small">Australia's first dark sky park, where the galactic centre passes overhead.</span></td></tr><tr><th scope="row">Iriomote<span class="idx__desc">Japan</span></th><td class="nowrap">2~3</td><td class="nowrap">Dec–Mar</td><td><span class="small">Japan's far south-west island: dry, dark winters suit the Geminids and Quadrantids.</span></td></tr></tbody>
-      </table>
+    <h3 class="mt-3" style="font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4)">Dark skies worldwide</h3>
+    <p class="note" style="margin-top:6px">If you are travelling, look for an International Dark Sky Reserve.</p>
+    <div class="panel mt-2">
+      <div class="table-wrap" style="border:0">
+        <table aria-label="Dark skies worldwide">
+          <thead><tr><th>Site</th><th>Bortle</th><th>Season</th><th>Why</th></tr></thead>
+          <tbody><tr><th scope="row">Aoraki Mackenzie<span class="idx__desc">New Zealand</span></th><td class="nowrap">1~2</td><td class="nowrap">Apr–Sep</td><td><span class="small">The world's largest dark sky reserve, with the Southern Cross and Magellanic Clouds.</span></td></tr><tr><th scope="row">Atacama Desert<span class="idx__desc">Chile</span></th><td class="nowrap">1</td><td class="nowrap">year-round</td><td><span class="small">The driest, clearest sky on Earth and home to major observatories.</span></td></tr><tr><th scope="row">NamibRand<span class="idx__desc">Namibia</span></th><td class="nowrap">1</td><td class="nowrap">May–Oct</td><td><span class="small">Africa's first dark sky reserve, with almost no artificial light for a hundred kilometres.</span></td></tr><tr><th scope="row">Jasper<span class="idx__desc">Canada</span></th><td class="nowrap">1~2</td><td class="nowrap">Aug–Mar</td><td><span class="small">A dark sky preserve in the Rockies where aurora and meteors can share the sky.</span></td></tr><tr><th scope="row">Big Bend<span class="idx__desc">USA</span></th><td class="nowrap">2</td><td class="nowrap">Oct–Apr</td><td><span class="small">A Texas desert national park; summers are too hot, so the season runs through winter.</span></td></tr><tr><th scope="row">La Palma<span class="idx__desc">Spain</span></th><td class="nowrap">2~3</td><td class="nowrap">May–Sep</td><td><span class="small">The observatory island of the Canaries — the most accessible first-class sky in Europe.</span></td></tr><tr><th scope="row">Warrumbungle<span class="idx__desc">Australia</span></th><td class="nowrap">1~2</td><td class="nowrap">Apr–Sep</td><td><span class="small">Australia's first dark sky park, where the galactic centre passes overhead.</span></td></tr><tr><th scope="row">Iriomote<span class="idx__desc">Japan</span></th><td class="nowrap">2~3</td><td class="nowrap">Dec–Mar</td><td><span class="small">Japan's far south-west island: dry, dark winters suit the Geminids and Quadrantids.</span></td></tr></tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="tool tool--grey" id="guides">
+<section class="sec sec--alt" id="guides">
   <div class="wrap">
-    <div class="tool__head">
-      <h2><span class="n">04</span> Observing guides</h2>
-      <p>Showers, photography, weather and the Milky Way — only what is useful in the field.</p>
+    <div class="sechead">
+      <p class="sechead__n">04</p>
+      <div><h2>Observing guides</h2><p class="sechead__d">Showers, photography, weather and the Milky Way — only what is useful in the field.</p></div>
+      <p class="sechead__meta">8 guides</p>
     </div>
     <div class="idx"><div class="idx__item"><span class="idx__cat">Showers</span><a href="/en/guides/geminids-in-korea.html"><span class="idx__title">Geminids 2026 in Korea: a 23:00 peak and a Moon that sets at 21:52</span><span class="idx__desc">The year's most reliable shower peaks inside Korean night hours, and the Moon leaves before it gets going. What to expect, hour by hour, and where to stand.</span></a><span class="idx__meta">8 min</span></div><div class="idx__item"><span class="idx__cat">Places</span><a href="/en/guides/stargazing-near-seoul.html"><span class="idx__title">Dark skies within three hours of Seoul: eight places that actually work</span><span class="idx__desc">Drive times, altitude, expected Bortle class and the practical catch for each. Written for people without a car, too.</span></a><span class="idx__meta">7 min</span></div><div class="idx__item"><span class="idx__cat">Photography</span><a href="/en/guides/meteor-photography-settings.html"><span class="idx__title">Meteor photography settings that work, and the five ways people fail</span><span class="idx__desc">A meteor lasts under two seconds. One frame is luck; a sequence and a blend is a method. Here are the numbers and the traps.</span></a><span class="idx__meta">7 min</span></div><div class="idx__item"><span class="idx__cat">Weather</span><a href="/en/guides/korea-weather-for-stargazing.html"><span class="idx__title">Reading Korean night weather: cloud, haze, dew point</span><span class="idx__desc">A forecast that says 'clear' can still ruin your night. The four numbers that matter, and how this site scores them.</span></a><span class="idx__meta">6 min</span></div><div class="idx__item"><span class="idx__cat">Moon</span><a href="/en/guides/moon-phases-and-meteor-showers.html"><span class="idx__title">How the Moon decides your meteor night</span><span class="idx__desc">Same shower, same date every year — completely different result. The Moon is why. Here is how to plan around it.</span></a><span class="idx__meta">6 min</span></div><div class="idx__item"><span class="idx__cat">Milky Way</span><a href="/en/guides/milky-way-season-korea.html"><span class="idx__title">Milky Way season in Korea: months, direction, altitude</span><span class="idx__desc">The galactic core only climbs 23° above the southern horizon in Seoul. That changes when, where and how you shoot it.</span></a><span class="idx__meta">6 min</span></div><div class="idx__item"><span class="idx__cat">Sky brightness</span><a href="/en/guides/bortle-scale-explained.html"><span class="idx__title">The Bortle scale in Korea: what you can actually see</span><span class="idx__desc">From class 1 to class 9, with the Korean sites that match each one — and how to judge your own neighbourhood without a meter.</span></a><span class="idx__meta">6 min</span></div><div class="idx__item"><span class="idx__cat">Showers</span><a href="/en/guides/meteor-shower-calendar-2027.html"><span class="idx__title">Meteor showers in 2027: the ten dates worth planning around</span><span class="idx__desc">Peak dates, ZHR, radiant and Moon conditions for the whole year, with the ones to skip.</span></a><span class="idx__meta">7 min</span></div></div>
     <p class="mt-3"><a href="/en/guides/">All guides →</a></p>

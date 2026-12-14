@@ -148,8 +148,8 @@
       pts.push(round(x, 2) + ',' + round(y, 2));
     }
     return '<svg class="moon__icon" viewBox="-11 -11 22 22" role="img" aria-hidden="true">' +
-      '<circle r="10" fill="#eef1f5" stroke="#d1d5db" stroke-width="0.8"/>' +
-      '<polygon points="' + pts.join(' ') + '" fill="#1f2937"/></svg>';
+      '<circle r="10" class="moon__disc"/>' +
+      '<polygon points="' + pts.join(' ') + '" class="moon__shade"/></svg>';
   }
 
   /* ---------------------------------------------------------------- 상태 */
@@ -474,6 +474,69 @@
     return best;
   }
 
+  /* ---------------------------------------------------------------- 하늘 돔 */
+  /* 돔에 표시할 시각: 최적 시간대 안에서 점수가 가장 높은 정시 */
+  function domeMoment() {
+    var r0 = state.rows[0];
+    var fallback = null;
+    if (r0) {
+      var p0 = localParts(r0.ms, state.offset);
+      fallback = localMs(p0.y, p0.m, p0.d, 23, 0) - state.offset;
+      if (fallback < r0.ms) fallback = r0.ms;
+      var last = state.rows[state.rows.length - 1];
+      if (fallback > last.ms) fallback = last.ms;
+    } else {
+      var pn = localParts(Date.now(), state.offset);
+      fallback = localMs(pn.y, pn.m, pn.d, 23, 0) - state.offset;
+    }
+    if (state.best && state.rows.length) {
+      var win = state.rows.filter(function (r) {
+        return r.ms >= state.best.start && r.ms < state.best.end && r.score !== null;
+      });
+      if (win.length) {
+        return win.reduce(function (a, b) { return b.score > a.score ? b : a; }).ms;
+      }
+      return state.best.start;
+    }
+    return fallback;
+  }
+
+  /* 판독 결과를 스카이 돔(assets/skydome.js)으로 보낸다 */
+  function publishSky() {
+    if (!state.moon) {
+      document.dispatchEvent(new CustomEvent('msr:sky', { detail: null }));
+      return;
+    }
+    var ms = domeMoment();
+    var offset = state.offset;
+    var target = countdownTarget(Date.now()).s;
+    var rad = A.skyHorizon(ms, state.lat, state.lon, target.ra, target.dec);
+    var ph = A.moonPhase(ms);
+    var moon = A.moonHorizon(ms, state.lat, state.lon);
+    var mw = A.skyHorizon(ms, state.lat, state.lon, D.milkyway.ra, D.milkyway.dec);
+    var name = LANG === 'ko' ? target.name_ko : target.name_en;
+    var bestTxt = state.best ? hm(state.best.start, offset) + '–' + hm(state.best.end, offset) : '—';
+    var stamp = ymd(ms, offset) + ' ' + hm(ms, offset);
+    var altTxt = function (alt) { return alt > 0 ? round(alt, 0) + '°' : (LANG === 'ko' ? '지평선 아래' : 'below horizon'); };
+    var aria = LANG === 'ko'
+      ? stamp + ' ' + state.label + ' 하늘 돔. 복사점 ' + name + ' ' + compass(rad.az) + ' ' + round(rad.az, 0) + '° 고도 ' + altTxt(rad.alt) +
+        ', 달 ' + round(ph.percent, 0) + '% 고도 ' + altTxt(moon.alt) + ', 은하수 중심 고도 ' + altTxt(mw.alt) + '.'
+      : 'Sky dome for ' + stamp + ' at ' + state.label + '. Radiant ' + name + ' at ' + compass(rad.az) + ' ' + round(rad.az, 0) + '°, altitude ' + altTxt(rad.alt) +
+        '; Moon ' + round(ph.percent, 0) + '% at altitude ' + altTxt(moon.alt) + '; galactic core altitude ' + altTxt(mw.alt) + '.';
+    document.dispatchEvent(new CustomEvent('msr:sky', {
+      detail: {
+        label: state.label,
+        stamp: stamp,
+        aria: aria,
+        rows: state.rows,
+        best: state.best ? { start: state.best.start, end: state.best.end, avg: state.best.avg, text: bestTxt } : null,
+        moon: { percent: ph.percent, fraction: ph.fraction, alt: moon.alt, az: moon.az },
+        mw: { alt: mw.alt, az: mw.az },
+        shower: { name: name, az: rad.az, alt: rad.alt }
+      }
+    }));
+  }
+
   /* ---------------------------------------------------------------- 실행 */
   function runAnalysis() {
     state.busy = true;
@@ -492,6 +555,7 @@
       if (!bounds || !bounds.rise) {
         state.rows = []; state.best = null; state.moon = null; state.mw = null;
         renderAnalysis();
+        publishSky();
         finish();
         return;
       }
@@ -503,6 +567,7 @@
       state.moon.impact = moonImpact(state.moon, state.rows, bounds);
       renderAnalysis();
       renderShowerTable();
+      publishSky();
       finish();
     }).catch(function (err) {
       if (myId !== state.reqId) return;
@@ -517,6 +582,14 @@
       if (s) s.classList.remove('is-loading');
       renderStrip(null, gradeOf(0), null);
       renderShowerTable();
+      /* 기상은 실패해도 천문 계산(달·복사점)은 돔에 그린다 */
+      if (!state.moon) {
+        try {
+          var fb = nightBounds(state.offset, state.dayOffset);
+          if (fb && fb.rise) { state.sun = fb; state.moon = computeMoon(fb); }
+        } catch (e) {}
+      }
+      publishSky();
       finish();
     });
 

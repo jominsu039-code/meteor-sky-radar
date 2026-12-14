@@ -28,10 +28,12 @@ SITE_EN = "Meteor Sky Radar"
 
 FAVICON = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
-    "%3Crect width='32' height='32' rx='7' fill='%2314417c'/%3E"
-    "%3Cpath d='M23 8.5L13.5 18' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E"
-    "%3Ccircle cx='11.5' cy='20' r='2.2' fill='%23ffffff'/%3E"
-    "%3Ccircle cx='25' cy='6.5' r='1.2' fill='%23ffffff' opacity='.75'/%3E%3C/svg%3E"
+    "%3Crect width='32' height='32' rx='6' fill='%23090e17'/%3E"
+    "%3Ccircle cx='16' cy='16' r='9.4' fill='none' stroke='%23e2b764' stroke-width='1.1' opacity='.85'/%3E"
+    "%3Ccircle cx='16' cy='16' r='5.4' fill='none' stroke='%23e2b764' stroke-width='.7' opacity='.35'/%3E"
+    "%3Cpath d='M16 16L23 9' stroke='%23e2b764' stroke-width='1.3'/%3E"
+    "%3Ccircle cx='16' cy='16' r='1.7' fill='%23e2b764'/%3E"
+    "%3Ccircle cx='10.5' cy='20' r='1.4' fill='%236ea8fe'/%3E%3C/svg%3E"
 )
 
 # KO 가이드 slug ↔ EN 가이드 slug (hreflang 교차 링크용)
@@ -64,7 +66,7 @@ def head(lang, title, desc, path, script="radar.js", extra="", alternates=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14417c">
+<meta name="theme-color" content="#090e17">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
@@ -79,7 +81,8 @@ def head(lang, title, desc, path, script="radar.js", extra="", alternates=None):
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS_CLIENT}" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="icon" href="{FAVICON}">
-{extra}{f'<script src="/assets/{script}" defer></script>' if script else ''}
+{extra}<script src="/assets/ui.js" defer></script>
+{f'<script src="/assets/{script}" defer></script>' if script else ''}
 </head>
 <body>
 <a class="skip" href="#main">{'본문으로 건너뛰기' if lang == 'ko' else 'Skip to content'}</a>
@@ -88,10 +91,14 @@ def head(lang, title, desc, path, script="radar.js", extra="", alternates=None):
 
 def notice(lang):
     if lang == "ko":
-        return ('<div class="notice"><div class="wrap"><span>기상 <b>Open-Meteo</b> 실시간 · 유성우 <b>IMO 2026/2027</b> 기준</span>'
-                '<span>관측 판독은 접속한 브라우저에서 계산됩니다 · 기준일 2026-12-14</span></div></div>')
-    return ('<div class="notice"><div class="wrap"><span>Live weather from <b>Open-Meteo</b> · showers from <b>IMO 2026/27</b></span>'
-            '<span>Scores are computed in your browser · updated 14 Dec 2026</span></div></div>')
+        return ('<div class="tele"><div class="wrap">'
+                '<span><span class="tele__dot"></span><b>관측 콘솔</b> · 기상 Open-Meteo 실시간 · 유성우 IMO 2026/27</span>'
+                '<span class="tele__r"><span>Meeus 달·태양 계산</span><span>기준일 2026-12-14</span><span>브라우저 내 계산</span></span>'
+                '</div></div>')
+    return ('<div class="tele"><div class="wrap">'
+            '<span><span class="tele__dot"></span><b>OBSERVING CONSOLE</b> · live weather from Open-Meteo · showers from IMO 2026/27</span>'
+            '<span class="tele__r"><span>Meeus Sun &amp; Moon</span><span>14 Dec 2026</span><span>computed in your browser</span></span>'
+            '</div></div>')
 
 
 def header(lang, active=""):
@@ -99,27 +106,38 @@ def header(lang, active=""):
         links = [("/index.html#readout", "관측 판독", "readout"), ("/index.html#showers", "유성우 일정", "showers"),
                  ("/index.html#spots", "어두운 하늘", "spots"), ("/guides/", "가이드", "guides"),
                  ("/about.html", "소개", "about")]
-        home, brand = "/index.html", "유성우 레이더<span>Meteor Sky Radar</span>"
+        home, brand, sub = "/index.html", "유성우 레이더", "METEOR SKY RADAR"
         lang_html = '<div class="hdr__lang"><span class="on">KO</span><a href="/en/index.html" hreflang="en" lang="en">EN</a></div>'
+        red_txt = "적색광"
+        red_label = "야간 적색광 모드 (화면을 붉은 빛만 남깁니다)"
     else:
         links = [("/en/index.html#readout", "Sky reader", "readout"), ("/en/index.html#showers", "Calendar", "showers"),
                  ("/en/index.html#spots", "Dark skies", "spots"), ("/en/guides/", "Guides", "guides"),
                  ("/en/about.html", "About", "about")]
-        home, brand = "/en/index.html", "Meteor Sky Radar<span>유성우 레이더</span>"
+        home, brand, sub = "/en/index.html", "Meteor Sky Radar", "유성우 레이더"
         lang_html = '<div class="hdr__lang"><a href="/index.html" hreflang="ko" lang="ko">KO</a><span class="on">EN</span></div>'
+        red_txt = "RED"
+        red_label = "Night red-light mode (keeps only red light on screen)"
     nav = "".join(
         f'<a href="{u}"{" class=\"is-on\"" if active == k else ""}>{t}</a>' for u, t, k in links
     )
     mark = ("<svg class=\"hdr__mark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">"
-            "<rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#14417c\"/>"
-            "<path d=\"M17.5 6.5L10 14\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>"
-            "<circle cx=\"8.5\" cy=\"15.5\" r=\"1.7\" fill=\"#fff\"/>"
-            "<circle cx=\"18.5\" cy=\"5\" r=\".9\" fill=\"#fff\" opacity=\".7\"/></svg>")
+            "<circle cx=\"12\" cy=\"12\" r=\"9.3\" fill=\"none\" stroke=\"#e2b764\" stroke-width=\"1.1\" opacity=\".9\"/>"
+            "<circle cx=\"12\" cy=\"12\" r=\"5.6\" fill=\"none\" stroke=\"#e2b764\" stroke-width=\".6\" opacity=\".35\"/>"
+            "<path d=\"M12 12L18.6 5.4\" stroke=\"#e2b764\" stroke-width=\"1.3\"/>"
+            "<circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"#e2b764\"/>"
+            "<circle cx=\"16.4\" cy=\"16\" r=\"1.3\" fill=\"#6ea8fe\"/>"
+            "<path d=\"M2.6 12h1.8M21.4 12h-1.8M12 2.6v1.8M12 21.4v-1.8\" stroke=\"#e2b764\" stroke-width=\".9\" opacity=\".55\"/></svg>")
     return f"""<header class="hdr">
   <div class="wrap hdr__in">
-    <a class="hdr__brand" href="{home}">{mark}{brand}</a>
+    <a class="hdr__brand" href="{home}">{mark}<span>{brand}<em>{sub}</em></span></a>
     <nav class="hdr__nav" aria-label="{'주요 메뉴' if lang == 'ko' else 'Main menu'}">{nav}</nav>
-    {lang_html}
+    <div class="hdr__tools">
+      <button class="rl" id="redmode" type="button" aria-pressed="false" aria-label="{red_label}" title="{red_label}">
+        <span class="rl__lamp" aria-hidden="true"></span><span class="rl__txt">{red_txt}</span><span class="rl__state">OFF</span>
+      </button>
+      {lang_html}
+    </div>
   </div>
 </header>
 <main id="main">
@@ -449,111 +467,202 @@ def index_page(lang):
 
     html = head(lang, title, desc, path, "radar.js",
                 f'<script src="/assets/astro.js" defer></script>\n<script src="/assets/data.js" defer></script>\n'
+                f'<script src="/assets/skydome.js" defer></script>\n'
                 f'<script type="application/ld+json">{jsonld}</script>\n', alt)
     html += notice(lang) + header(lang, "")
 
+    if ko:
+        strip_cells = "".join(
+            f'<div class="strip__cell"><span class="strip__k">{k}</span><div class="strip__v">{v}</div><span class="strip__s">{s}</span></div>'
+            for k, v, s in strip)
+        dome = {
+            "title": "SKY DOME", "sub": "오늘 밤 하늘",
+            "time": "2026-12-14 23:00",
+            "rows": [("radiant", "복사점", "—", "쌍둥이자리 · 23시"),
+                     ("moon", "달", "—", "조명 · 고도"),
+                     ("mw", "은하수 중심", "—", "고도"),
+                     ("best", "최적 시간대", "—", "판독 대기")],
+            "chart": "시간대별 관측 적합도", "fit": "적합도", "cloud": "구름",
+            "footL": "방위각 0°=북 · 고도 0–90°", "live": "서울",
+            "aria": "오늘 밤 하늘 돔: 방위각·고도 원형 차트, 유성우 복사점·달·은하수 중심 표시",
+            "jump": [("#readout", "01", "관측 판독"), ("#showers", "02", "유성우 일정"),
+                     ("#spots", "03", "어두운 하늘"), ("#guides", "04", "가이드")],
+            "hint": "적색광 모드는 화면을 붉은 빛만 남겨 어둠에 적응한 눈을 보호합니다.",
+            "input": "입력", "inputMeta": "SITE · NIGHT",
+        }
+    else:
+        strip_cells = "".join(
+            f'<div class="strip__cell"><span class="strip__k">{k}</span><div class="strip__v">{v}</div><span class="strip__s">{s}</span></div>'
+            for k, v, s in strip)
+        dome = {
+            "title": "SKY DOME", "sub": "tonight",
+            "time": "14 Dec 2026 23:00",
+            "rows": [("radiant", "Radiant", "—", "Geminids · 23:00"),
+                     ("moon", "Moon", "—", "lit · altitude"),
+                     ("mw", "Core", "—", "altitude"),
+                     ("best", "Best window", "—", "waiting")],
+            "chart": "Hourly observing fit", "fit": "Fit", "cloud": "Cloud",
+            "footL": "AZ 0°=N · ALT 0–90°", "live": "Seoul",
+            "aria": "Tonight's sky dome: azimuth and altitude chart with the shower radiant, Moon and galactic core",
+            "jump": [("#readout", "01", "Sky reader"), ("#showers", "02", "Calendar"),
+                     ("#spots", "03", "Dark skies"), ("#guides", "04", "Guides")],
+            "hint": "Red-light mode keeps only red light on screen so your night vision survives.",
+            "input": "Input", "inputMeta": "SITE · NIGHT",
+        }
+    jump_html = "".join(f'<a href="{h}"><b>{n}</b>{t}</a>' for h, n, t in dome["jump"])
+    dome_rows_html = "".join(
+        f'<div class="dread" data-row="{k}"><span class="dread__k">{lb}</span>'
+        f'<b class="dread__v">{v}</b><span class="dread__n">{n}</span></div>'
+        for k, lb, v, n in dome["rows"])
+
     html += f"""
-<section class="wrap intro">
-  <p class="intro__kicker">{kicker}</p>
-  <h1>{h1}</h1>
-  <p class="intro__dek">{dek}</p>
-  <div class="strip" id="strip">
-    {"".join(f'<div class="strip__cell"><span class="strip__k">{k}</span><div class="strip__v">{v}</div><span class="strip__s">{s}</span></div>' for k, v, s in strip)}
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">{kicker}</p>
+      <h1>{h1}</h1>
+      <p class="hero__dek">{dek}</p>
+      <ul class="hero__facts">
+        <li>OPEN-METEO · 1H</li><li>IMO 2026/27</li><li>MEEUS · MOON &amp; SUN</li>
+        <li>{'좌표 저장 없음' if ko else 'NO STORED COORDS'}</li>
+      </ul>
+      <div class="strip" id="strip">{strip_cells}</div>
+      <nav class="jump" aria-label="{'섹션 이동' if ko else 'Sections'}">{jump_html}</nav>
+      {"""<ol class="steps3">
+        <li><b>01</b><span>관측지 선택</span><em>서울·지방 도시 또는 좌표 직접 입력</em></li>
+        <li><b>02</b><span>밥 판독</span><em>구름·달빛·시정으로 100점 점수와 최적 시간대</em></li>
+        <li><b>03</b><span>하늘 돔 확인</span><em>복사점·달·은하수 위치를 방위각으로 한눈에</em></li>
+      </ol>""" if ko else """<ol class="steps3">
+        <li><b>01</b><span>Choose a site</span><em>A city list, or coordinates you type</em></li>
+        <li><b>02</b><span>Read the night</span><em>Cloud, moonlight and visibility into one score</em></li>
+        <li><b>03</b><span>Check the dome</span><em>Radiant, Moon and core by azimuth and altitude</em></li>
+      </ol>"""}
+      <p class="hero__hint">{dome['hint']}</p>
+    </div>
+    <aside class="hero__side">
+      <div class="dome" id="dome">
+        <div class="dome__bar"><span><b>{dome['title']}</b> · {dome['sub']}</span><span id="dome-time">{dome['time']}</span></div>
+        <div class="dome__stage"><canvas id="dome-canvas" width="620" height="620" role="img" aria-label="{dome['aria']}"></canvas></div>
+        <div class="dome__read" id="dome-read">{dome_rows_html}</div>
+        <div class="dome__chartwrap">
+          <div class="dome__charthead"><span>{dome['chart']}</span>
+            <span class="legend"><span><i></i>{dome['fit']}</span><span><i class="ln"></i>{dome['cloud']}</span></span>
+          </div>
+          <canvas id="dome-chart" width="620" height="64" role="img" aria-label="{dome['chart']}"></canvas>
+        </div>
+        <div class="dome__foot"><span>{dome['footL']}</span><span id="dome-live">{dome['live']}</span></div>
+      </div>
+    </aside>
   </div>
-  <nav class="toolbar" aria-label="도구 이동">{''.join(f'<a href="{h}">{t}</a>' for h, t in tabs)}<span class="toolbar__meta">2026-12-14</span></nav>
 </section>
 
-<section class="tool" id="readout">
+<section class="sec" id="readout">
   <div class="wrap">
-    <div class="tool__head">
-      <h2><span class="n">01</span> {t1h}</h2>
-      <p>{t1p}</p>
+    <div class="sechead">
+      <p class="sechead__n">01</p>
+      <div><h2>{t1h}</h2><p class="sechead__d">{t1p}</p></div>
+      <p class="sechead__meta">LIVE READER · OPEN-METEO</p>
     </div>
-    <div class="tool__grid">
-      <form class="form" id="readout-form" onsubmit="return false">
-        <div class="field full">
-          <label for="loc">{loc_label}</label>
-          <select id="loc">{city_options(lang)}</select>
-        </div>
-        <div class="field field--coord full" id="coord-box">
-          <label for="lat">{lat_label} / {lon_label}</label>
-          <div class="form" style="gap:10px">
-            <input type="number" id="lat" step="0.0001" min="-90" max="90" inputmode="decimal" placeholder="37.5665">
-            <input type="number" id="lon" step="0.0001" min="-180" max="180" inputmode="decimal" placeholder="126.9780">
+    <div class="work">
+      <form class="panel" id="readout-form" onsubmit="return false">
+        <div class="panel__bar"><b>{dome['input']}</b><span>{dome['inputMeta']}</span></div>
+        <div class="panel__body form">
+          <div class="field">
+            <label for="loc">{loc_label}</label>
+            <select id="loc">{city_options(lang)}</select>
           </div>
-        </div>
-        <div class="field full">
-          <label>{'날짜' if ko else 'Night'}</label>
-          <div class="seg">
-            <label><input type="radio" name="night" value="0" checked><span>{today_label}</span></label>
-            <label><input type="radio" name="night" value="1"><span>{tomorrow_label}</span></label>
+          <div class="field field--coord" id="coord-box">
+            <label for="lat">{lat_label} / {lon_label}</label>
+            <div class="form form--2" style="gap:8px">
+              <input type="number" id="lat" step="0.0001" min="-90" max="90" inputmode="decimal" placeholder="37.5665" aria-label="{lat_label}">
+              <input type="number" id="lon" step="0.0001" min="-180" max="180" inputmode="decimal" placeholder="126.9780" aria-label="{lon_label}">
+            </div>
           </div>
+          <div class="field">
+            <span class="field__k">{'날짜' if ko else 'Night'}</span>
+            <div class="seg">
+              <label><input type="radio" name="night" value="0" checked><span>{today_label}</span></label>
+              <label><input type="radio" name="night" value="1"><span>{tomorrow_label}</span></label>
+            </div>
+          </div>
+          <div class="form__actions">
+            <button class="btn" type="submit" id="run">{run_label}</button>
+            <button class="btn btn--ghost" type="button" id="geo">{geo_label}</button>
+          </div>
+          <p class="form__note">{form_note}</p>
         </div>
-        <div class="form__actions">
-          <button class="btn" type="submit" id="run">{run_label}</button>
-          <button class="btn btn--ghost" type="button" id="geo">{geo_label}</button>
-        </div>
-        <p class="form__note">{form_note}</p>
       </form>
       <div>
         <div id="out"><div class="out out--empty">{'기상 데이터를 불러오는 중입니다…' if ko else 'Loading weather data…'}</div></div>
         <div id="hours"></div>
-        <details class="mt-2" style="border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--bg2)">
-          <summary style="cursor:pointer;font-weight:600;font-size:.88rem">{basis_sum}</summary>
-          <p class="small muted" style="margin-top:8px">{'구름 70%, 달빛 12%, 강수확률 10%, 시정 8%를 가중해 100점으로 환산하고, 구름이 70%를 넘으면 0.7을 곱합니다. 70점 이상 최적, 45~69점 보통, 44점 이하는 관측 어려움입니다. 달이 지평선 위에 있으면 조명 비율과 고도에 따라 달빛 점수의 75%까지 감점합니다.' if ko else 'Weighted 100-point scale: cloud 70%, moonlight 12%, precipitation 10%, visibility 8%, with a 0.7 multiplier once cloud passes 70%. 70+ excellent, 45–69 fair, 44 or less poor. A Moon above the horizon costs up to 75% of the moonlight weight.'}</p>
+        <p class="tbl-hint">{'표는 좌우로 넘겨 볼 수 있습니다.' if ko else 'Swipe the table sideways.'}</p>
+        <details class="fold mt-2">
+          <summary>{basis_sum}</summary>
+          <p>{'구름 70%, 달빛 12%, 강수확률 10%, 시정 8%를 가중해 100점으로 환산하고, 구름이 70%를 넘으면 0.7을 곱합니다. 70점 이상 최적, 45~69점 보통, 44점 이하는 관측 어려움입니다. 달이 지평선 위에 있으면 조명 비율과 고도에 따라 달빛 점수의 75%까지 감점합니다.' if ko else 'Weighted 100-point scale: cloud 70%, moonlight 12%, precipitation 10%, visibility 8%, with a 0.7 multiplier once cloud passes 70%. 70+ excellent, 45–69 fair, 44 or less poor. A Moon above the horizon costs up to 75% of the moonlight weight.'}</p>
         </details>
       </div>
     </div>
   </div>
 </section>
 
-<section class="tool tool--grey" id="showers">
+<section class="sec sec--alt" id="showers">
   <div class="wrap">
-    <div class="tool__head">
-      <h2><span class="n">02</span> {t2h}</h2>
-      <p>{t2p}</p>
+    <div class="sechead">
+      <p class="sechead__n">02</p>
+      <div><h2>{t2h}</h2><p class="sechead__d">{t2p}</p></div>
+      <p class="sechead__meta">IMO 2026 / 2027</p>
     </div>
     <div id="countdown"></div>
-    <div class="table-wrap">
-      <table aria-label="{t2h}">
-        <thead><tr>{"".join(f"<th>{h}</th>" for h in table_head)}</tr></thead>
-        <tbody id="showers-body">{shower_rows_static(lang)}</tbody>
-      </table>
+    <div class="panel">
+      <div class="panel__bar"><b>{'유성우 일정' if ko else 'Shower calendar'}</b><span>{'복사점·달 조명은 선택 위치 기준' if ko else 'radiant and moon for the chosen site'}</span></div>
+      <div class="table-wrap" style="border:0">
+        <table aria-label="{t2h}">
+          <thead><tr>{"".join(f"<th>{h}</th>" for h in table_head)}</tr></thead>
+          <tbody id="showers-body">{shower_rows_static(lang)}</tbody>
+        </table>
+      </div>
     </div>
     <p class="note mt-2">{'출처: IMO 2026/2027 Meteor Shower Calendar. 달 조명·복사점 고도는 이 사이트에서 계산합니다. 극대 시각은 UT 기준이며 표에는 KST로 표시했습니다.' if ko else 'Source: IMO 2026/2027 Meteor Shower Calendar. Moon illumination and radiant altitude are computed on this site. Peak times are given in UT and shown here in KST until a location is chosen.'}</p>
   </div>
 </section>
 
-<section class="tool" id="spots">
+<section class="sec" id="spots">
   <div class="wrap">
-    <div class="tool__head">
-      <h2><span class="n">03</span> {t3h}</h2>
-      <p>{t3p}</p>
+    <div class="sechead">
+      <p class="sechead__n">03</p>
+      <div><h2>{t3h}</h2><p class="sechead__d">{t3p}</p></div>
+      <p class="sechead__meta">BORTLE 2–5 · KR</p>
     </div>
     <div class="chips" id="spots-filter">{chips_html}<span class="badge" id="spots-count" style="margin-left:6px">{count_txt} {'곳' if ko else 'spots'}</span></div>
-    <div class="table-wrap">
-      <table aria-label="{t3h}">
-        <thead><tr>{"".join(f"<th>{h}</th>" for h in spots_head)}</tr></thead>
-        <tbody id="spots-body">{spots_rows(lang)}</tbody>
-      </table>
+    <div class="panel">
+      <div class="table-wrap" style="border:0">
+        <table aria-label="{t3h}">
+          <thead><tr>{"".join(f"<th>{h}</th>" for h in spots_head)}</tr></thead>
+          <tbody id="spots-body">{spots_rows(lang)}</tbody>
+        </table>
+      </div>
     </div>
+    <p class="tbl-hint">{'표는 좌우로 넘겨 볼 수 있습니다.' if ko else 'Swipe the table sideways.'}</p>
     <p class="note mt-2">{spots_note}</p>
-    <h3 class="mt-3" style="font-size:1rem">{global_h}</h3>
-    <p class="note">{global_p}</p>
-    <div class="table-wrap">
-      <table aria-label="{global_h}">
-        <thead><tr>{"".join(f"<th>{h}</th>" for h in global_head)}</tr></thead>
-        <tbody>{global_rows(lang)}</tbody>
-      </table>
+    <h3 class="mt-3" style="font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4)">{global_h}</h3>
+    <p class="note" style="margin-top:6px">{global_p}</p>
+    <div class="panel mt-2">
+      <div class="table-wrap" style="border:0">
+        <table aria-label="{global_h}">
+          <thead><tr>{"".join(f"<th>{h}</th>" for h in global_head)}</tr></thead>
+          <tbody>{global_rows(lang)}</tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="tool tool--grey" id="guides">
+<section class="sec sec--alt" id="guides">
   <div class="wrap">
-    <div class="tool__head">
-      <h2><span class="n">04</span> {t4h}</h2>
-      <p>{t4p}</p>
+    <div class="sechead">
+      <p class="sechead__n">04</p>
+      <div><h2>{t4h}</h2><p class="sechead__d">{t4p}</p></div>
+      <p class="sechead__meta">{len(guides)} {'편' if ko else 'guides'}</p>
     </div>
     <div class="idx">{guide_index_items(guides, lang)}</div>
     <p class="mt-3"><a href="{'/guides/' if ko else '/en/guides/'}">{'가이드 전체 보기' if ko else 'All guides'} →</a></p>
@@ -607,6 +716,40 @@ def guide_page(g, lang, all_guides):
                if ko else
                "Shower data: IMO 2026/2027 calendar · Weather: Open-Meteo · Sun and Moon: computed on this site")
 
+    aside = ("""
+      <div class="aside-card">
+        <p class="aside-card__k">TODAY'S SKY</p>
+        <p class="aside-card__t">오늘 밤, 내 위치의 하늘은?</p>
+        <p class="aside-card__d">구름·달빛·시정으로 100점 점수를 내고, 복사점과 달의 위치를 하늘 돔에 표시합니다.</p>
+        <a class="btn btn--block" href="/index.html#readout">관측 판독하기</a>
+      </div>
+      <div class="aside-card">
+        <p class="aside-card__k">READ NEXT</p>
+        <ul class="aside-list">{related}</ul>
+        <a class="aside-more" href="/guides/">가이드 전체 →</a>
+      </div>
+      <div class="aside-card">
+        <p class="aside-card__k">SOURCES</p>
+        <p class="aside-card__d" style="margin-bottom:0">{src_txt}</p>
+      </div>
+    """ if ko else """
+      <div class="aside-card">
+        <p class="aside-card__k">TODAY'S SKY</p>
+        <p class="aside-card__t">What is tonight's sky like?</p>
+        <p class="aside-card__d">Cloud, moonlight and visibility become a 100-point score, with the radiant and Moon placed on the sky dome.</p>
+        <a class="btn btn--block" href="/en/index.html#readout">Read the sky</a>
+      </div>
+      <div class="aside-card">
+        <p class="aside-card__k">READ NEXT</p>
+        <ul class="aside-list">{related}</ul>
+        <a class="aside-more" href="/en/guides/">All guides →</a>
+      </div>
+      <div class="aside-card">
+        <p class="aside-card__k">SOURCES</p>
+        <p class="aside-card__d" style="margin-bottom:0">{src_txt}</p>
+      </div>
+    """)
+    aside = aside.replace("{related}", related).replace("{src_txt}", src_txt)
     html += f"""
 <article class="wrap article">
   <header class="article__head">
@@ -615,19 +758,21 @@ def guide_page(g, lang, all_guides):
     <p class="dek">{g['dek']}</p>
     <div class="article__meta"><span>{mins_txt}</span><span>{src_txt}</span></div>
   </header>
-  <nav class="toc" aria-label="{'목차' if ko else 'Contents'}">
-    <strong>{'목차' if ko else 'CONTENTS'}</strong>
-    <ol>{toc_html}</ol>
-  </nav>
-  <div class="prose">
-    {body}
+  <div class="art-grid">
+    <div class="art-main">
+      <nav class="toc" aria-label="{'목차' if ko else 'Contents'}">
+        <strong>{'목차' if ko else 'CONTENTS'}</strong>
+        <ol>{toc_html}</ol>
+      </nav>
+      <div class="prose">
+        {body}
+      </div>
+      <p class="disclaimer">{'이 글의 수치는 발표된 예보·천문 자료를 기준으로 하며, 실제 관측 결과는 날씨와 장소에 따라 달라집니다. 관측 전에 최신 예보를 다시 확인하세요.' if ko else 'Figures here follow published forecasts and astronomy data. Actual results depend on weather and site; re-check the forecast before you go.'}</p>
+    </div>
+    <aside class="art-aside">
+      {aside}
+    </aside>
   </div>
-  <footer class="article__foot">
-    <h3>{'이어서 읽기' if ko else 'READ NEXT'}</h3>
-    <ul class="related">{related}</ul>
-    <p class="mt-3"><a href="{'/guides/' if ko else '/en/guides/'}">{'가이드 전체 목록' if ko else 'All guides'} →</a></p>
-    <p class="disclaimer">{'이 글의 수치는 발표된 예보·천문 자료를 기준으로 하며, 실제 관측 결과는 날씨와 장소에 따라 달라집니다. 관측 전에 최신 예보를 다시 확인하세요.' if ko else 'Figures here follow published forecasts and astronomy data. Actual results depend on weather and site; re-check the forecast before you go.'}</p>
-  </footer>
 </article>
 """
     html += footer(lang)
@@ -646,11 +791,12 @@ def guides_index(lang):
     html = head(lang, title, desc, path, "", "", alt)
     html += notice(lang) + header(lang, "guides")
     html += f"""
-<section class="wrap" style="padding-top:34px">
-  <div class="tool__head">
-    <h1 style="font-size:1.6rem">{'관측 가이드' if ko else 'Observing guides'}</h1>
-    <p>{'관측 판독기와 함께 쓰면 좋은 글 8편입니다. 각 글은 유성우·촬영·기상·장소 중 한 가지를 끝까지 다룹니다.' if ko else 'Eight guides to use alongside the reader. Each one takes a single subject — showers, photography, weather or sites — and finishes it.'}</p>
-  </div>
+<section class="wrap article" style="padding-top:40px">
+  <header class="article__head">
+    <p class="kicker">{'관측 가이드' if ko else 'OBSERVING GUIDES'}</p>
+    <h1>{'관측 가이드' if ko else 'Observing guides'}</h1>
+    <p class="dek">{'관측 판독기와 함께 쓰면 좋은 글 8편입니다. 각 글은 유성우·촬영·기상·장소 중 한 가지를 끝까지 다룹니다.' if ko else 'Eight guides to use alongside the reader. Each one takes a single subject — showers, photography, weather or sites — and finishes it.'}</p>
+  </header>
   <div class="idx">{guide_index_items(guides, lang)}</div>
   <p class="mt-3"><a href="{'/index.html' if ko else '/en/index.html'}">← {'관측 판독기로 돌아가기' if ko else 'Back to the reader'}</a></p>
 </section>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14417c">
+<meta name="theme-color" content="#090e17">
 <title>오늘 밤 별똥별 볼 수 있을까 | 유성우·은하수 관측 판독</title>
 <meta name="description" content="관측지를 고르면 구름량·강수·시정·달빛을 실시간으로 읽어 오늘 밤 별똥별과 은하수를 볼 수 있는 시간대와 등급을 계산합니다. 2026–2027 유성우 일정, 국내 어두운 하늘 관측지 8곳, 촬영 가이드 수록.">
 <link rel="canonical" href="https://meteor-sky-radar.vercel.app/index.html">
@@ -20,124 +20,173 @@
 <meta name="google-adsense-account" content="ca-pub-9322237054308441">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9322237054308441" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314417c'/%3E%3Cpath d='M23 8.5L13.5 18' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='20' r='2.2' fill='%23ffffff'/%3E%3Ccircle cx='25' cy='6.5' r='1.2' fill='%23ffffff' opacity='.75'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090e17'/%3E%3Ccircle cx='16' cy='16' r='9.4' fill='none' stroke='%23e2b764' stroke-width='1.1' opacity='.85'/%3E%3Ccircle cx='16' cy='16' r='5.4' fill='none' stroke='%23e2b764' stroke-width='.7' opacity='.35'/%3E%3Cpath d='M16 16L23 9' stroke='%23e2b764' stroke-width='1.3'/%3E%3Ccircle cx='16' cy='16' r='1.7' fill='%23e2b764'/%3E%3Ccircle cx='10.5' cy='20' r='1.4' fill='%236ea8fe'/%3E%3C/svg%3E">
 <script src="/assets/astro.js" defer></script>
 <script src="/assets/data.js" defer></script>
+<script src="/assets/skydome.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "유성우 레이더", "url": "https://meteor-sky-radar.vercel.app/index.html", "inLanguage": "ko", "description": "관측지를 고르면 구름량·강수·시정·달빛을 실시간으로 읽어 오늘 밤 별똥별과 은하수를 볼 수 있는 시간대와 등급을 계산합니다. 2026–2027 유성우 일정, 국내 어두운 하늘 관측지 8곳, 촬영 가이드 수록."}</script>
+<script src="/assets/ui.js" defer></script>
 <script src="/assets/radar.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<div class="notice"><div class="wrap"><span>기상 <b>Open-Meteo</b> 실시간 · 유성우 <b>IMO 2026/2027</b> 기준</span><span>관측 판독은 접속한 브라우저에서 계산됩니다 · 기준일 2026-12-14</span></div></div><header class="hdr">
+<div class="tele"><div class="wrap"><span><span class="tele__dot"></span><b>관측 콘솔</b> · 기상 Open-Meteo 실시간 · 유성우 IMO 2026/27</span><span class="tele__r"><span>Meeus 달·태양 계산</span><span>기준일 2026-12-14</span><span>브라우저 내 계산</span></span></div></div><header class="hdr">
   <div class="wrap hdr__in">
-    <a class="hdr__brand" href="/index.html"><svg class="hdr__mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#14417c"/><path d="M17.5 6.5L10 14" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="15.5" r="1.7" fill="#fff"/><circle cx="18.5" cy="5" r=".9" fill="#fff" opacity=".7"/></svg>유성우 레이더<span>Meteor Sky Radar</span></a>
+    <a class="hdr__brand" href="/index.html"><svg class="hdr__mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3" fill="none" stroke="#e2b764" stroke-width="1.1" opacity=".9"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#e2b764" stroke-width=".6" opacity=".35"/><path d="M12 12L18.6 5.4" stroke="#e2b764" stroke-width="1.3"/><circle cx="12" cy="12" r="1.5" fill="#e2b764"/><circle cx="16.4" cy="16" r="1.3" fill="#6ea8fe"/><path d="M2.6 12h1.8M21.4 12h-1.8M12 2.6v1.8M12 21.4v-1.8" stroke="#e2b764" stroke-width=".9" opacity=".55"/></svg><span>유성우 레이더<em>METEOR SKY RADAR</em></span></a>
     <nav class="hdr__nav" aria-label="주요 메뉴"><a href="/index.html#readout">관측 판독</a><a href="/index.html#showers">유성우 일정</a><a href="/index.html#spots">어두운 하늘</a><a href="/guides/">가이드</a><a href="/about.html">소개</a></nav>
-    <div class="hdr__lang"><span class="on">KO</span><a href="/en/index.html" hreflang="en" lang="en">EN</a></div>
+    <div class="hdr__tools">
+      <button class="rl" id="redmode" type="button" aria-pressed="false" aria-label="야간 적색광 모드 (화면을 붉은 빛만 남깁니다)" title="야간 적색광 모드 (화면을 붉은 빛만 남깁니다)">
+        <span class="rl__lamp" aria-hidden="true"></span><span class="rl__txt">적색광</span><span class="rl__state">OFF</span>
+      </button>
+      <div class="hdr__lang"><span class="on">KO</span><a href="/en/index.html" hreflang="en" lang="en">EN</a></div>
+    </div>
   </div>
 </header>
 <main id="main">
 
-<section class="wrap intro">
-  <p class="intro__kicker">관측 판독 · 2026–2027</p>
-  <h1>오늘 밤 별똥별, 볼 수 있을까</h1>
-  <p class="intro__dek">관측지를 고르면 지금 이 시간의 구름량·강수확률·시정·달빛을 읽어 오늘 밤 볼 수 있는 시간과 등급을 계산합니다. 쌍둥이자리 유성우 극대는 오늘(12월 14일) 밤 11시, 달이 9시 52분에 지므로 조건이 좋습니다.</p>
-  <div class="strip" id="strip">
-    <div class="strip__cell"><span class="strip__k">오늘 밤 점수</span><div class="strip__v">—</div><span class="strip__s">계산 중</span></div><div class="strip__cell"><span class="strip__k">최적 시간대</span><div class="strip__v">—</div><span class="strip__s">—</span></div><div class="strip__cell"><span class="strip__k">구름량 평균</span><div class="strip__v">—</div><span class="strip__s">—</span></div><div class="strip__cell"><span class="strip__k">달 조명</span><div class="strip__v">—</div><span class="strip__s">—</span></div>
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">관측 판독 · 2026–2027</p>
+      <h1>오늘 밤 별똥별, 볼 수 있을까</h1>
+      <p class="hero__dek">관측지를 고르면 지금 이 시간의 구름량·강수확률·시정·달빛을 읽어 오늘 밤 볼 수 있는 시간과 등급을 계산합니다. 쌍둥이자리 유성우 극대는 오늘(12월 14일) 밤 11시, 달이 9시 52분에 지므로 조건이 좋습니다.</p>
+      <ul class="hero__facts">
+        <li>OPEN-METEO · 1H</li><li>IMO 2026/27</li><li>MEEUS · MOON &amp; SUN</li>
+        <li>좌표 저장 없음</li>
+      </ul>
+      <div class="strip" id="strip"><div class="strip__cell"><span class="strip__k">오늘 밤 점수</span><div class="strip__v">—</div><span class="strip__s">계산 중</span></div><div class="strip__cell"><span class="strip__k">최적 시간대</span><div class="strip__v">—</div><span class="strip__s">—</span></div><div class="strip__cell"><span class="strip__k">구름량 평균</span><div class="strip__v">—</div><span class="strip__s">—</span></div><div class="strip__cell"><span class="strip__k">달 조명</span><div class="strip__v">—</div><span class="strip__s">—</span></div></div>
+      <nav class="jump" aria-label="섹션 이동"><a href="#readout"><b>01</b>관측 판독</a><a href="#showers"><b>02</b>유성우 일정</a><a href="#spots"><b>03</b>어두운 하늘</a><a href="#guides"><b>04</b>가이드</a></nav>
+      <ol class="steps3">
+        <li><b>01</b><span>관측지 선택</span><em>서울·지방 도시 또는 좌표 직접 입력</em></li>
+        <li><b>02</b><span>밥 판독</span><em>구름·달빛·시정으로 100점 점수와 최적 시간대</em></li>
+        <li><b>03</b><span>하늘 돔 확인</span><em>복사점·달·은하수 위치를 방위각으로 한눈에</em></li>
+      </ol>
+      <p class="hero__hint">적색광 모드는 화면을 붉은 빛만 남겨 어둠에 적응한 눈을 보호합니다.</p>
+    </div>
+    <aside class="hero__side">
+      <div class="dome" id="dome">
+        <div class="dome__bar"><span><b>SKY DOME</b> · 오늘 밤 하늘</span><span id="dome-time">2026-12-14 23:00</span></div>
+        <div class="dome__stage"><canvas id="dome-canvas" width="620" height="620" role="img" aria-label="오늘 밤 하늘 돔: 방위각·고도 원형 차트, 유성우 복사점·달·은하수 중심 표시"></canvas></div>
+        <div class="dome__read" id="dome-read"><div class="dread" data-row="radiant"><span class="dread__k">복사점</span><b class="dread__v">—</b><span class="dread__n">쌍둥이자리 · 23시</span></div><div class="dread" data-row="moon"><span class="dread__k">달</span><b class="dread__v">—</b><span class="dread__n">조명 · 고도</span></div><div class="dread" data-row="mw"><span class="dread__k">은하수 중심</span><b class="dread__v">—</b><span class="dread__n">고도</span></div><div class="dread" data-row="best"><span class="dread__k">최적 시간대</span><b class="dread__v">—</b><span class="dread__n">판독 대기</span></div></div>
+        <div class="dome__chartwrap">
+          <div class="dome__charthead"><span>시간대별 관측 적합도</span>
+            <span class="legend"><span><i></i>적합도</span><span><i class="ln"></i>구름</span></span>
+          </div>
+          <canvas id="dome-chart" width="620" height="64" role="img" aria-label="시간대별 관측 적합도"></canvas>
+        </div>
+        <div class="dome__foot"><span>방위각 0°=북 · 고도 0–90°</span><span id="dome-live">서울</span></div>
+      </div>
+    </aside>
   </div>
-  <nav class="toolbar" aria-label="도구 이동"><a href="#readout">01 관측 판독</a><a href="#showers">02 유성우 일정</a><a href="#spots">03 어두운 하늘</a><a href="#guides">04 가이드</a><span class="toolbar__meta">2026-12-14</span></nav>
 </section>
 
-<section class="tool" id="readout">
+<section class="sec" id="readout">
   <div class="wrap">
-    <div class="tool__head">
-      <h2><span class="n">01</span> 오늘 밤 관측 판독기</h2>
-      <p>관측지를 고르고 판독하기를 누르면 시간대별 구름·달·시정과 최적 관측 시간이 나옵니다. 좌표를 직접 넣어도 됩니다.</p>
+    <div class="sechead">
+      <p class="sechead__n">01</p>
+      <div><h2>오늘 밤 관측 판독기</h2><p class="sechead__d">관측지를 고르고 판독하기를 누르면 시간대별 구름·달·시정과 최적 관측 시간이 나옵니다. 좌표를 직접 넣어도 됩니다.</p></div>
+      <p class="sechead__meta">LIVE READER · OPEN-METEO</p>
     </div>
-    <div class="tool__grid">
-      <form class="form" id="readout-form" onsubmit="return false">
-        <div class="field full">
-          <label for="loc">관측지</label>
-          <select id="loc"><optgroup label="수도권"><option value="37.5665,126.9780" data-name="서울">서울</option><option value="37.4563,126.7052" data-name="인천">인천</option><option value="37.2636,127.0286" data-name="수원">수원</option><option value="37.9920,127.4700" data-name="가평 화악터널">가평 화악터널</option></optgroup><optgroup label="강원"><option value="37.8813,127.7300" data-name="춘천">춘천</option><option value="37.7519,128.8761" data-name="강릉">강릉</option><option value="37.3422,127.9202" data-name="원주">원주</option><option value="37.6000,128.5560" data-name="평창 안반데기">평창 안반데기</option><option value="37.6167,128.0167" data-name="횡성 태기산">횡성 태기산</option><option value="37.2050,128.8360" data-name="정선 만항재">정선 만항재</option><option value="37.9400,128.2500" data-name="인제 방태산">인제 방태산</option><option value="37.1836,128.4617" data-name="영월">영월</option></optgroup><optgroup label="충청"><option value="36.3504,127.3845" data-name="대전">대전</option><option value="36.6424,127.4890" data-name="청주">청주</option><option value="36.4800,127.2900" data-name="세종">세종</option><option value="36.9845,128.3655" data-name="단양">단양</option></optgroup><optgroup label="경상"><option value="35.1796,129.0756" data-name="부산">부산</option><option value="35.8714,128.6014" data-name="대구">대구</option><option value="35.5384,129.3114" data-name="울산">울산</option><option value="36.0190,129.3435" data-name="포항">포항</option><option value="35.2280,128.6811" data-name="창원">창원</option><option value="37.0400,128.9200" data-name="봉화 청옥산">봉화 청옥산</option></optgroup><optgroup label="전라"><option value="35.1595,126.8526" data-name="광주">광주</option><option value="35.8242,127.1480" data-name="전주">전주</option><option value="34.8118,126.3922" data-name="목포">목포</option><option value="36.7500,129.0500" data-name="영양 반딧불이천문대">영양 반딧불이천문대</option></optgroup><optgroup label="제주"><option value="33.4996,126.5312" data-name="제주시">제주시</option><option value="33.3600,126.4700" data-name="서귀포 1100고지">서귀포 1100고지</option><option value="33.3700,126.3500" data-name="새별오름">새별오름</option></optgroup><optgroup label="해외"><option value="35.6762,139.6503" data-name="도쿄">도쿄</option><option value="34.6937,135.5023" data-name="오사카">오사카</option><option value="25.0330,121.5654" data-name="타이베이">타이베이</option><option value="1.3521,103.8198" data-name="싱가포르">싱가포르</option><option value="-33.8688,151.2093" data-name="시드니">시드니</option><option value="-36.8485,174.7633" data-name="오클랜드">오클랜드</option><option value="51.5074,-0.1278" data-name="런던">런던</option><option value="48.8566,2.3522" data-name="파리">파리</option><option value="40.7128,-74.0060" data-name="뉴욕">뉴욕</option><option value="34.0522,-118.2437" data-name="로스앤젤레스">로스앤젤레스</option><option value="21.3069,-157.8583" data-name="호놀룰루">호놀룰루</option><option value="25.2048,55.2708" data-name="두바이">두바이</option><option value="-33.9249,18.4241" data-name="케이프타운">케이프타운</option><option value="-33.4489,-70.6693" data-name="산티아고">산티아고</option></optgroup><option value="custom">직접 입력(좌표)</option></select>
-        </div>
-        <div class="field field--coord full" id="coord-box">
-          <label for="lat">위도 / 경도</label>
-          <div class="form" style="gap:10px">
-            <input type="number" id="lat" step="0.0001" min="-90" max="90" inputmode="decimal" placeholder="37.5665">
-            <input type="number" id="lon" step="0.0001" min="-180" max="180" inputmode="decimal" placeholder="126.9780">
+    <div class="work">
+      <form class="panel" id="readout-form" onsubmit="return false">
+        <div class="panel__bar"><b>입력</b><span>SITE · NIGHT</span></div>
+        <div class="panel__body form">
+          <div class="field">
+            <label for="loc">관측지</label>
+            <select id="loc"><optgroup label="수도권"><option value="37.5665,126.9780" data-name="서울">서울</option><option value="37.4563,126.7052" data-name="인천">인천</option><option value="37.2636,127.0286" data-name="수원">수원</option><option value="37.9920,127.4700" data-name="가평 화악터널">가평 화악터널</option></optgroup><optgroup label="강원"><option value="37.8813,127.7300" data-name="춘천">춘천</option><option value="37.7519,128.8761" data-name="강릉">강릉</option><option value="37.3422,127.9202" data-name="원주">원주</option><option value="37.6000,128.5560" data-name="평창 안반데기">평창 안반데기</option><option value="37.6167,128.0167" data-name="횡성 태기산">횡성 태기산</option><option value="37.2050,128.8360" data-name="정선 만항재">정선 만항재</option><option value="37.9400,128.2500" data-name="인제 방태산">인제 방태산</option><option value="37.1836,128.4617" data-name="영월">영월</option></optgroup><optgroup label="충청"><option value="36.3504,127.3845" data-name="대전">대전</option><option value="36.6424,127.4890" data-name="청주">청주</option><option value="36.4800,127.2900" data-name="세종">세종</option><option value="36.9845,128.3655" data-name="단양">단양</option></optgroup><optgroup label="경상"><option value="35.1796,129.0756" data-name="부산">부산</option><option value="35.8714,128.6014" data-name="대구">대구</option><option value="35.5384,129.3114" data-name="울산">울산</option><option value="36.0190,129.3435" data-name="포항">포항</option><option value="35.2280,128.6811" data-name="창원">창원</option><option value="37.0400,128.9200" data-name="봉화 청옥산">봉화 청옥산</option></optgroup><optgroup label="전라"><option value="35.1595,126.8526" data-name="광주">광주</option><option value="35.8242,127.1480" data-name="전주">전주</option><option value="34.8118,126.3922" data-name="목포">목포</option><option value="36.7500,129.0500" data-name="영양 반딧불이천문대">영양 반딧불이천문대</option></optgroup><optgroup label="제주"><option value="33.4996,126.5312" data-name="제주시">제주시</option><option value="33.3600,126.4700" data-name="서귀포 1100고지">서귀포 1100고지</option><option value="33.3700,126.3500" data-name="새별오름">새별오름</option></optgroup><optgroup label="해외"><option value="35.6762,139.6503" data-name="도쿄">도쿄</option><option value="34.6937,135.5023" data-name="오사카">오사카</option><option value="25.0330,121.5654" data-name="타이베이">타이베이</option><option value="1.3521,103.8198" data-name="싱가포르">싱가포르</option><option value="-33.8688,151.2093" data-name="시드니">시드니</option><option value="-36.8485,174.7633" data-name="오클랜드">오클랜드</option><option value="51.5074,-0.1278" data-name="런던">런던</option><option value="48.8566,2.3522" data-name="파리">파리</option><option value="40.7128,-74.0060" data-name="뉴욕">뉴욕</option><option value="34.0522,-118.2437" data-name="로스앤젤레스">로스앤젤레스</option><option value="21.3069,-157.8583" data-name="호놀룰루">호놀룰루</option><option value="25.2048,55.2708" data-name="두바이">두바이</option><option value="-33.9249,18.4241" data-name="케이프타운">케이프타운</option><option value="-33.4489,-70.6693" data-name="산티아고">산티아고</option></optgroup><option value="custom">직접 입력(좌표)</option></select>
           </div>
-        </div>
-        <div class="field full">
-          <label>날짜</label>
-          <div class="seg">
-            <label><input type="radio" name="night" value="0" checked><span>오늘 밤</span></label>
-            <label><input type="radio" name="night" value="1"><span>내일 밤</span></label>
+          <div class="field field--coord" id="coord-box">
+            <label for="lat">위도 / 경도</label>
+            <div class="form form--2" style="gap:8px">
+              <input type="number" id="lat" step="0.0001" min="-90" max="90" inputmode="decimal" placeholder="37.5665" aria-label="위도">
+              <input type="number" id="lon" step="0.0001" min="-180" max="180" inputmode="decimal" placeholder="126.9780" aria-label="경도">
+            </div>
           </div>
+          <div class="field">
+            <span class="field__k">날짜</span>
+            <div class="seg">
+              <label><input type="radio" name="night" value="0" checked><span>오늘 밤</span></label>
+              <label><input type="radio" name="night" value="1"><span>내일 밤</span></label>
+            </div>
+          </div>
+          <div class="form__actions">
+            <button class="btn" type="submit" id="run">판독하기</button>
+            <button class="btn btn--ghost" type="button" id="geo">현재 위치 사용</button>
+          </div>
+          <p class="form__note">입력한 좌표는 서버에 저장하지 않습니다. 기상 조회만 외부 API로 전송됩니다.</p>
         </div>
-        <div class="form__actions">
-          <button class="btn" type="submit" id="run">판독하기</button>
-          <button class="btn btn--ghost" type="button" id="geo">현재 위치 사용</button>
-        </div>
-        <p class="form__note">입력한 좌표는 서버에 저장하지 않습니다. 기상 조회만 외부 API로 전송됩니다.</p>
       </form>
       <div>
         <div id="out"><div class="out out--empty">기상 데이터를 불러오는 중입니다…</div></div>
         <div id="hours"></div>
-        <details class="mt-2" style="border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--bg2)">
-          <summary style="cursor:pointer;font-weight:600;font-size:.88rem">판독 기준</summary>
-          <p class="small muted" style="margin-top:8px">구름 70%, 달빛 12%, 강수확률 10%, 시정 8%를 가중해 100점으로 환산하고, 구름이 70%를 넘으면 0.7을 곱합니다. 70점 이상 최적, 45~69점 보통, 44점 이하는 관측 어려움입니다. 달이 지평선 위에 있으면 조명 비율과 고도에 따라 달빛 점수의 75%까지 감점합니다.</p>
+        <p class="tbl-hint">표는 좌우로 넘겨 볼 수 있습니다.</p>
+        <details class="fold mt-2">
+          <summary>판독 기준</summary>
+          <p>구름 70%, 달빛 12%, 강수확률 10%, 시정 8%를 가중해 100점으로 환산하고, 구름이 70%를 넘으면 0.7을 곱합니다. 70점 이상 최적, 45~69점 보통, 44점 이하는 관측 어려움입니다. 달이 지평선 위에 있으면 조명 비율과 고도에 따라 달빛 점수의 75%까지 감점합니다.</p>
         </details>
       </div>
     </div>
   </div>
 </section>
 
-<section class="tool tool--grey" id="showers">
+<section class="sec sec--alt" id="showers">
   <div class="wrap">
-    <div class="tool__head">
-      <h2><span class="n">02</span> 2026–2027 유성우 일정과 카운트다운</h2>
-      <p>국제유성기구(IMO) 극대 시각·ZHR 기준입니다. 복사점 고도와 달 조명은 선택한 위치·시각으로 계산하며, 표의 시각은 선택한 위치의 현지 시각입니다.</p>
+    <div class="sechead">
+      <p class="sechead__n">02</p>
+      <div><h2>2026–2027 유성우 일정과 카운트다운</h2><p class="sechead__d">국제유성기구(IMO) 극대 시각·ZHR 기준입니다. 복사점 고도와 달 조명은 선택한 위치·시각으로 계산하며, 표의 시각은 선택한 위치의 현지 시각입니다.</p></div>
+      <p class="sechead__meta">IMO 2026 / 2027</p>
     </div>
     <div id="countdown"></div>
-    <div class="table-wrap">
-      <table aria-label="2026–2027 유성우 일정과 카운트다운">
-        <thead><tr><th>유성우</th><th>활동 기간</th><th>극대</th><th>ZHR</th><th>23시 복사점</th><th>극대 달 조명</th></tr></thead>
-        <tbody id="showers-body"><tr><th scope="row"><span class="nowrap">쌍둥이자리 유성우</span><span class="idx__desc">쌍둥이자리 · 004 GEM</span></th><td class="nowrap">12월 4일~20일</td><td class="nowrap">12월 14일 23:00 KST</td><td class="n">150</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">작은곰자리 유성우</span><span class="idx__desc">작은곰자리 · 015 URS</span></th><td class="nowrap">12월 17일~26일</td><td class="nowrap">12월 23일 07:00 KST</td><td class="n">10</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">사분의자리 유성우</span><span class="idx__desc">목동자리 남쪽(사분의자리) · 010 QUA</span></th><td class="nowrap">12월 28일~1월 12일</td><td class="nowrap">1월 4일 12:25 KST</td><td class="n">80 (60~200)</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">사자자리 유성우(리리드)</span><span class="idx__desc">거문고자리 · 006 LYR</span></th><td class="nowrap">4월 14일~30일</td><td class="nowrap">4월 23일 10:40 KST</td><td class="n">18</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">물병자리 에타 유성우</span><span class="idx__desc">물병자리 · 031 ETA</span></th><td class="nowrap">4월 19일~5월 28일</td><td class="nowrap">5월 6일 18:00 KST</td><td class="n">50 (40~80)</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">남쪽 물병자리 델타 유성우</span><span class="idx__desc">물병자리 · 005 SDA</span></th><td class="nowrap">7월 12일~8월 23일</td><td class="nowrap">7월 31일 KST</td><td class="n">25</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">페르세우스자리 유성우</span><span class="idx__desc">페르세우스자리 · 007 PER</span></th><td class="nowrap">7월 17일~8월 24일</td><td class="nowrap">8월 13일 18:00 KST</td><td class="n">110+</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">오리온자리 유성우</span><span class="idx__desc">오리온자리 · 008 ORI</span></th><td class="nowrap">10월 2일~11월 7일</td><td class="nowrap">10월 22일 KST</td><td class="n">20</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">사자자리 유성우(레오니드)</span><span class="idx__desc">사자자리 · 013 LEO</span></th><td class="nowrap">11월 6일~30일</td><td class="nowrap">11월 18일 15:00 KST</td><td class="n">15</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">쌍둥이자리 유성우 (2027)</span><span class="idx__desc">쌍둥이자리 · 004 GEM</span></th><td class="nowrap">12월 4일~20일</td><td class="nowrap">12월 15일 05:00 KST</td><td class="n">150</td><td class="nowrap">—</td><td class="nowrap">—</td></tr></tbody>
-      </table>
+    <div class="panel">
+      <div class="panel__bar"><b>유성우 일정</b><span>복사점·달 조명은 선택 위치 기준</span></div>
+      <div class="table-wrap" style="border:0">
+        <table aria-label="2026–2027 유성우 일정과 카운트다운">
+          <thead><tr><th>유성우</th><th>활동 기간</th><th>극대</th><th>ZHR</th><th>23시 복사점</th><th>극대 달 조명</th></tr></thead>
+          <tbody id="showers-body"><tr><th scope="row"><span class="nowrap">쌍둥이자리 유성우</span><span class="idx__desc">쌍둥이자리 · 004 GEM</span></th><td class="nowrap">12월 4일~20일</td><td class="nowrap">12월 14일 23:00 KST</td><td class="n">150</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">작은곰자리 유성우</span><span class="idx__desc">작은곰자리 · 015 URS</span></th><td class="nowrap">12월 17일~26일</td><td class="nowrap">12월 23일 07:00 KST</td><td class="n">10</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">사분의자리 유성우</span><span class="idx__desc">목동자리 남쪽(사분의자리) · 010 QUA</span></th><td class="nowrap">12월 28일~1월 12일</td><td class="nowrap">1월 4일 12:25 KST</td><td class="n">80 (60~200)</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">사자자리 유성우(리리드)</span><span class="idx__desc">거문고자리 · 006 LYR</span></th><td class="nowrap">4월 14일~30일</td><td class="nowrap">4월 23일 10:40 KST</td><td class="n">18</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">물병자리 에타 유성우</span><span class="idx__desc">물병자리 · 031 ETA</span></th><td class="nowrap">4월 19일~5월 28일</td><td class="nowrap">5월 6일 18:00 KST</td><td class="n">50 (40~80)</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">남쪽 물병자리 델타 유성우</span><span class="idx__desc">물병자리 · 005 SDA</span></th><td class="nowrap">7월 12일~8월 23일</td><td class="nowrap">7월 31일 KST</td><td class="n">25</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">페르세우스자리 유성우</span><span class="idx__desc">페르세우스자리 · 007 PER</span></th><td class="nowrap">7월 17일~8월 24일</td><td class="nowrap">8월 13일 18:00 KST</td><td class="n">110+</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">오리온자리 유성우</span><span class="idx__desc">오리온자리 · 008 ORI</span></th><td class="nowrap">10월 2일~11월 7일</td><td class="nowrap">10월 22일 KST</td><td class="n">20</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">사자자리 유성우(레오니드)</span><span class="idx__desc">사자자리 · 013 LEO</span></th><td class="nowrap">11월 6일~30일</td><td class="nowrap">11월 18일 15:00 KST</td><td class="n">15</td><td class="nowrap">—</td><td class="nowrap">—</td></tr><tr><th scope="row"><span class="nowrap">쌍둥이자리 유성우 (2027)</span><span class="idx__desc">쌍둥이자리 · 004 GEM</span></th><td class="nowrap">12월 4일~20일</td><td class="nowrap">12월 15일 05:00 KST</td><td class="n">150</td><td class="nowrap">—</td><td class="nowrap">—</td></tr></tbody>
+        </table>
+      </div>
     </div>
     <p class="note mt-2">출처: IMO 2026/2027 Meteor Shower Calendar. 달 조명·복사점 고도는 이 사이트에서 계산합니다. 극대 시각은 UT 기준이며 표에는 KST로 표시했습니다.</p>
   </div>
 </section>
 
-<section class="tool" id="spots">
+<section class="sec" id="spots">
   <div class="wrap">
-    <div class="tool__head">
-      <h2><span class="n">03</span> 어두운 하늘 관측지</h2>
-      <p>이동 시간과 고도, 예상 보틀 등급을 함께 정리했습니다. 행의 버튼을 누르면 그 좌표로 바로 판독합니다.</p>
+    <div class="sechead">
+      <p class="sechead__n">03</p>
+      <div><h2>어두운 하늘 관측지</h2><p class="sechead__d">이동 시간과 고도, 예상 보틀 등급을 함께 정리했습니다. 행의 버튼을 누르면 그 좌표로 바로 판독합니다.</p></div>
+      <p class="sechead__meta">BORTLE 2–5 · KR</p>
     </div>
     <div class="chips" id="spots-filter"><button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button><button class="chip" type="button" data-filter="수도권" aria-pressed="false">수도권</button><button class="chip" type="button" data-filter="강원" aria-pressed="false">강원</button><button class="chip" type="button" data-filter="충청" aria-pressed="false">충청</button><button class="chip" type="button" data-filter="경상" aria-pressed="false">경상</button><button class="chip" type="button" data-filter="전라" aria-pressed="false">전라</button><button class="chip" type="button" data-filter="제주" aria-pressed="false">제주</button><span class="badge" id="spots-count" style="margin-left:6px">8 곳</span></div>
-    <div class="table-wrap">
-      <table aria-label="어두운 하늘 관측지">
-        <thead><tr><th>관측지</th><th>고도</th><th>보틀</th><th>이동</th><th>특징·주의</th><th></th></tr></thead>
-        <tbody id="spots-body"><tr data-region="강원"><th scope="row">안반데기<span class="idx__desc">강원 평창 대관령면</span></th><td class="nowrap">1,100m</td><td class="nowrap">3~4</td><td class="nowrap">서울 강남에서 약 2시간 40분</td><td><span class="small">대관령 능선 위 고랭지 배추밭. 동쪽이 완전히 트여 있어 복사점이 뜨는 방향을 가리지 않는다. 여름철 은하수 촬영지로 가장 많이 언급되는 곳.</span><br><span class="small muted">여름 성수기에는 차량 통제와 주차 제한이 있다. 밭을 밟지 말고 지정된 곳에 세워야 한다. 겨울에는 바람이 매우 강하다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.6" data-use-lon="128.556" data-use-name="안반데기">이곳으로 판독</button></td></tr><tr data-region="강원"><th scope="row">태기산<span class="idx__desc">강원 횡성 둔내면</span></th><td class="nowrap">1,261m</td><td class="nowrap">3</td><td class="nowrap">서울 강남에서 약 2시간 20분</td><td><span class="small">정상 가까이까지 차로 올라갈 수 있고 남서쪽 하늘이 넓게 열려 있다. 겨울 사분의자리·쌍둥이자리 유성우 때 자정 이후 복사점이 높이 뜬다.</span><br><span class="small muted">정상부 통신이 약하다. 겨울 결빙 구간이 있어 4륜이 아니면 진입을 피한다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.6167" data-use-lon="128.0167" data-use-name="태기산">이곳으로 판독</button></td></tr><tr data-region="강원"><th scope="row">만항재<span class="idx__desc">강원 정선 고한</span></th><td class="nowrap">1,330m</td><td class="nowrap">3</td><td class="nowrap">서울 강남에서 약 3시간 10분</td><td><span class="small">우리나라에서 차로 오를 수 있는 가장 높은 고갯길. 주변에 도시가 없어 하늘이 매우 어둡고, 여름 은하수 여행지로 인기다.</span><br><span class="small muted">밤에는 안개와 짙은 결로가 잦다. 고갯길 운전이 익숙하지 않으면 낮에 미리 답사한다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.205" data-use-lon="128.836" data-use-name="만항재">이곳으로 판독</button></td></tr><tr data-region="강원"><th scope="row">방태산 자연휴양림<span class="idx__desc">강원 인제 기린면</span></th><td class="nowrap">약 800m</td><td class="nowrap">3</td><td class="nowrap">서울 강남에서 약 2시간 30분</td><td><span class="small">숙박을 곁들일 수 있는 몇 안 되는 관측지. 새벽까지 관측하고 숙소로 들어가기 좋아 가족 단위에 현실적이다.</span><br><span class="small muted">휴양림은 예약제이고 야간 통행 시간이 정해져 있다. 입실 전에 야간 관측 가능 여부를 확인한다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.94" data-use-lon="128.25" data-use-name="방태산 자연휴양림">이곳으로 판독</button></td></tr><tr data-region="경북"><th scope="row">영양 반딧불이천문대<span class="idx__desc">경북 영양 수비면</span></th><td class="nowrap">약 700m</td><td class="nowrap">2~3</td><td class="nowrap">서울 강남에서 약 3시간 40분</td><td><span class="small">국내에서 손꼽히게 어두운 하늘. 천문대 시설과 망원경 프로그램이 있어 장비 없이 가도 볼거리가 있다.</span><br><span class="small muted">프로그램은 예약제이고 날씨로 취소되는 날이 많다. 극대일에는 조기 마감된다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="36.75" data-use-lon="129.05" data-use-name="영양 반딧불이천문대">이곳으로 판독</button></td></tr><tr data-region="경기"><th scope="row">화악터널 쌈지공원<span class="idx__desc">경기 가평 북면</span></th><td class="nowrap">약 700m</td><td class="nowrap">4~5</td><td class="nowrap">서울 강남에서 약 1시간 40분</td><td><span class="small">서울에서 가장 빨리 닿는 산악 관측지. 완전히 어둡지는 않지만 도심보다 확실히 많은 별이 보여 처음 나들이에 적합하다.</span><br><span class="small muted">도로변이라 지나가는 차 불빛이 들어온다. 삼각대는 가드레일 안쪽에 세운다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.992" data-use-lon="127.47" data-use-name="화악터널 쌈지공원">이곳으로 판독</button></td></tr><tr data-region="제주"><th scope="row">1100고지 습지<span class="idx__desc">제주 서귀포</span></th><td class="nowrap">1,100m</td><td class="nowrap">4</td><td class="nowrap">제주공항에서 약 40분</td><td><span class="small">제주 한라산 중턱. 남쪽 하늘이 바다까지 열려 있어 남쪽 복사점 유성우에 유리하다.</span><br><span class="small muted">밤에는 주차장이 닫는 경우가 있다. 습지 보호구역이라 탐방로 밖으로 나가지 않는다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="33.36" data-use-lon="126.47" data-use-name="1100고지 습지">이곳으로 판독</button></td></tr><tr data-region="제주"><th scope="row">새별오름<span class="idx__desc">제주 애월</span></th><td class="nowrap">519m</td><td class="nowrap">4~5</td><td class="nowrap">제주공항에서 약 40분</td><td><span class="small">정상까지 20분 남짓 걸어 올라가 사방이 트인 하늘을 얻는다. 차 없이 대중교통으로 접근하기 가장 쉬운 관측지.</span><br><span class="small muted">정상 잔디가 훼손되지 않도록 돗자리를 펴고, 바람을 막을 옷을 챙긴다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="33.37" data-use-lon="126.35" data-use-name="새별오름">이곳으로 판독</button></td></tr></tbody>
-      </table>
+    <div class="panel">
+      <div class="table-wrap" style="border:0">
+        <table aria-label="어두운 하늘 관측지">
+          <thead><tr><th>관측지</th><th>고도</th><th>보틀</th><th>이동</th><th>특징·주의</th><th></th></tr></thead>
+          <tbody id="spots-body"><tr data-region="강원"><th scope="row">안반데기<span class="idx__desc">강원 평창 대관령면</span></th><td class="nowrap">1,100m</td><td class="nowrap">3~4</td><td class="nowrap">서울 강남에서 약 2시간 40분</td><td><span class="small">대관령 능선 위 고랭지 배추밭. 동쪽이 완전히 트여 있어 복사점이 뜨는 방향을 가리지 않는다. 여름철 은하수 촬영지로 가장 많이 언급되는 곳.</span><br><span class="small muted">여름 성수기에는 차량 통제와 주차 제한이 있다. 밭을 밟지 말고 지정된 곳에 세워야 한다. 겨울에는 바람이 매우 강하다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.6" data-use-lon="128.556" data-use-name="안반데기">이곳으로 판독</button></td></tr><tr data-region="강원"><th scope="row">태기산<span class="idx__desc">강원 횡성 둔내면</span></th><td class="nowrap">1,261m</td><td class="nowrap">3</td><td class="nowrap">서울 강남에서 약 2시간 20분</td><td><span class="small">정상 가까이까지 차로 올라갈 수 있고 남서쪽 하늘이 넓게 열려 있다. 겨울 사분의자리·쌍둥이자리 유성우 때 자정 이후 복사점이 높이 뜬다.</span><br><span class="small muted">정상부 통신이 약하다. 겨울 결빙 구간이 있어 4륜이 아니면 진입을 피한다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.6167" data-use-lon="128.0167" data-use-name="태기산">이곳으로 판독</button></td></tr><tr data-region="강원"><th scope="row">만항재<span class="idx__desc">강원 정선 고한</span></th><td class="nowrap">1,330m</td><td class="nowrap">3</td><td class="nowrap">서울 강남에서 약 3시간 10분</td><td><span class="small">우리나라에서 차로 오를 수 있는 가장 높은 고갯길. 주변에 도시가 없어 하늘이 매우 어둡고, 여름 은하수 여행지로 인기다.</span><br><span class="small muted">밤에는 안개와 짙은 결로가 잦다. 고갯길 운전이 익숙하지 않으면 낮에 미리 답사한다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.205" data-use-lon="128.836" data-use-name="만항재">이곳으로 판독</button></td></tr><tr data-region="강원"><th scope="row">방태산 자연휴양림<span class="idx__desc">강원 인제 기린면</span></th><td class="nowrap">약 800m</td><td class="nowrap">3</td><td class="nowrap">서울 강남에서 약 2시간 30분</td><td><span class="small">숙박을 곁들일 수 있는 몇 안 되는 관측지. 새벽까지 관측하고 숙소로 들어가기 좋아 가족 단위에 현실적이다.</span><br><span class="small muted">휴양림은 예약제이고 야간 통행 시간이 정해져 있다. 입실 전에 야간 관측 가능 여부를 확인한다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.94" data-use-lon="128.25" data-use-name="방태산 자연휴양림">이곳으로 판독</button></td></tr><tr data-region="경북"><th scope="row">영양 반딧불이천문대<span class="idx__desc">경북 영양 수비면</span></th><td class="nowrap">약 700m</td><td class="nowrap">2~3</td><td class="nowrap">서울 강남에서 약 3시간 40분</td><td><span class="small">국내에서 손꼽히게 어두운 하늘. 천문대 시설과 망원경 프로그램이 있어 장비 없이 가도 볼거리가 있다.</span><br><span class="small muted">프로그램은 예약제이고 날씨로 취소되는 날이 많다. 극대일에는 조기 마감된다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="36.75" data-use-lon="129.05" data-use-name="영양 반딧불이천문대">이곳으로 판독</button></td></tr><tr data-region="경기"><th scope="row">화악터널 쌈지공원<span class="idx__desc">경기 가평 북면</span></th><td class="nowrap">약 700m</td><td class="nowrap">4~5</td><td class="nowrap">서울 강남에서 약 1시간 40분</td><td><span class="small">서울에서 가장 빨리 닿는 산악 관측지. 완전히 어둡지는 않지만 도심보다 확실히 많은 별이 보여 처음 나들이에 적합하다.</span><br><span class="small muted">도로변이라 지나가는 차 불빛이 들어온다. 삼각대는 가드레일 안쪽에 세운다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="37.992" data-use-lon="127.47" data-use-name="화악터널 쌈지공원">이곳으로 판독</button></td></tr><tr data-region="제주"><th scope="row">1100고지 습지<span class="idx__desc">제주 서귀포</span></th><td class="nowrap">1,100m</td><td class="nowrap">4</td><td class="nowrap">제주공항에서 약 40분</td><td><span class="small">제주 한라산 중턱. 남쪽 하늘이 바다까지 열려 있어 남쪽 복사점 유성우에 유리하다.</span><br><span class="small muted">밤에는 주차장이 닫는 경우가 있다. 습지 보호구역이라 탐방로 밖으로 나가지 않는다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="33.36" data-use-lon="126.47" data-use-name="1100고지 습지">이곳으로 판독</button></td></tr><tr data-region="제주"><th scope="row">새별오름<span class="idx__desc">제주 애월</span></th><td class="nowrap">519m</td><td class="nowrap">4~5</td><td class="nowrap">제주공항에서 약 40분</td><td><span class="small">정상까지 20분 남짓 걸어 올라가 사방이 트인 하늘을 얻는다. 차 없이 대중교통으로 접근하기 가장 쉬운 관측지.</span><br><span class="small muted">정상 잔디가 훼손되지 않도록 돗자리를 펴고, 바람을 막을 옷을 챙긴다.</span></td><td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-use-lat="33.37" data-use-lon="126.35" data-use-name="새별오름">이곳으로 판독</button></td></tr></tbody>
+        </table>
+      </div>
     </div>
+    <p class="tbl-hint">표는 좌우로 넘겨 볼 수 있습니다.</p>
     <p class="note mt-2">고도·보틀 등급은 추정값이고 이동 시간은 서울 강남 기준 대략입니다. 좌표는 기상 조회용 대략 위치입니다.</p>
-    <h3 class="mt-3" style="font-size:1rem">해외 다크스카이</h3>
-    <p class="note">여행 중이라면 국제밤하늘보호구역으로 지정된 곳을 찾으면 됩니다.</p>
-    <div class="table-wrap">
-      <table aria-label="해외 다크스카이">
-        <thead><tr><th>관측지</th><th>보틀</th><th>시즌</th><th>특징</th></tr></thead>
-        <tbody><tr><th scope="row">아오라키 맥켄지<span class="idx__desc">뉴질랜드</span></th><td class="nowrap">1~2</td><td class="nowrap">4~9월(남반구 겨울)</td><td><span class="small">세계 최대 규모의 국제밤하늘보호구역. 남십자성과 마젤란운을 함께 볼 수 있다.</span></td></tr><tr><th scope="row">아타카마 사막<span class="idx__desc">칠레</span></th><td class="nowrap">1</td><td class="nowrap">연중(4~10월이 건조)</td><td><span class="small">지구에서 가장 건조한 하늘. 세계 주요 천문대가 모여 있고 밤하늘 투명도가 최상급이다.</span></td></tr><tr><th scope="row">나미브랜드<span class="idx__desc">나미비아</span></th><td class="nowrap">1</td><td class="nowrap">5~10월</td><td><span class="small">아프리카 최초의 국제밤하늘보호구역. 사막 한가운데라 인공광이 거의 없다.</span></td></tr><tr><th scope="row">재스퍼<span class="idx__desc">캐나다</span></th><td class="nowrap">1~2</td><td class="nowrap">8~3월</td><td><span class="small">록키산맥 안의 밤하늘 보호구역. 오로라와 유성우를 한자리에서 노릴 수 있다.</span></td></tr><tr><th scope="row">빅벤드<span class="idx__desc">미국</span></th><td class="nowrap">2</td><td class="nowrap">10~4월</td><td><span class="small">텍사스 사막 국립공원. 여름은 너무 더워 관측 시즌이 겨울로 옮겨 간다.</span></td></tr><tr><th scope="row">라팔마<span class="idx__desc">스페인</span></th><td class="nowrap">2~3</td><td class="nowrap">5~9월</td><td><span class="small">카나리아 제도의 천문대 섬. 유럽에서 접근이 가장 쉬운 1급 밤하늘이다.</span></td></tr><tr><th scope="row">와럼벙글<span class="idx__desc">호주</span></th><td class="nowrap">1~2</td><td class="nowrap">4~9월</td><td><span class="small">호주 최초의 국제밤하늘보호구역. 은하수 중심부가 머리 위로 지나간다.</span></td></tr><tr><th scope="row">이리오모테<span class="idx__desc">일본</span></th><td class="nowrap">2~3</td><td class="nowrap">12~3월</td><td><span class="small">일본 최남서 섬. 겨울에 건조하고 어두워 쌍둥이자리·사분의자리 유성우 때 유리하다.</span></td></tr></tbody>
-      </table>
+    <h3 class="mt-3" style="font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4)">해외 다크스카이</h3>
+    <p class="note" style="margin-top:6px">여행 중이라면 국제밤하늘보호구역으로 지정된 곳을 찾으면 됩니다.</p>
+    <div class="panel mt-2">
+      <div class="table-wrap" style="border:0">
+        <table aria-label="해외 다크스카이">
+          <thead><tr><th>관측지</th><th>보틀</th><th>시즌</th><th>특징</th></tr></thead>
+          <tbody><tr><th scope="row">아오라키 맥켄지<span class="idx__desc">뉴질랜드</span></th><td class="nowrap">1~2</td><td class="nowrap">4~9월(남반구 겨울)</td><td><span class="small">세계 최대 규모의 국제밤하늘보호구역. 남십자성과 마젤란운을 함께 볼 수 있다.</span></td></tr><tr><th scope="row">아타카마 사막<span class="idx__desc">칠레</span></th><td class="nowrap">1</td><td class="nowrap">연중(4~10월이 건조)</td><td><span class="small">지구에서 가장 건조한 하늘. 세계 주요 천문대가 모여 있고 밤하늘 투명도가 최상급이다.</span></td></tr><tr><th scope="row">나미브랜드<span class="idx__desc">나미비아</span></th><td class="nowrap">1</td><td class="nowrap">5~10월</td><td><span class="small">아프리카 최초의 국제밤하늘보호구역. 사막 한가운데라 인공광이 거의 없다.</span></td></tr><tr><th scope="row">재스퍼<span class="idx__desc">캐나다</span></th><td class="nowrap">1~2</td><td class="nowrap">8~3월</td><td><span class="small">록키산맥 안의 밤하늘 보호구역. 오로라와 유성우를 한자리에서 노릴 수 있다.</span></td></tr><tr><th scope="row">빅벤드<span class="idx__desc">미국</span></th><td class="nowrap">2</td><td class="nowrap">10~4월</td><td><span class="small">텍사스 사막 국립공원. 여름은 너무 더워 관측 시즌이 겨울로 옮겨 간다.</span></td></tr><tr><th scope="row">라팔마<span class="idx__desc">스페인</span></th><td class="nowrap">2~3</td><td class="nowrap">5~9월</td><td><span class="small">카나리아 제도의 천문대 섬. 유럽에서 접근이 가장 쉬운 1급 밤하늘이다.</span></td></tr><tr><th scope="row">와럼벙글<span class="idx__desc">호주</span></th><td class="nowrap">1~2</td><td class="nowrap">4~9월</td><td><span class="small">호주 최초의 국제밤하늘보호구역. 은하수 중심부가 머리 위로 지나간다.</span></td></tr><tr><th scope="row">이리오모테<span class="idx__desc">일본</span></th><td class="nowrap">2~3</td><td class="nowrap">12~3월</td><td><span class="small">일본 최남서 섬. 겨울에 건조하고 어두워 쌍둥이자리·사분의자리 유성우 때 유리하다.</span></td></tr></tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="tool tool--grey" id="guides">
+<section class="sec sec--alt" id="guides">
   <div class="wrap">
-    <div class="tool__head">
-      <h2><span class="n">04</span> 관측 가이드</h2>
-      <p>유성우·촬영·기상·은하수까지, 현장에서 바로 쓸 수 있는 내용만 정리했습니다.</p>
+    <div class="sechead">
+      <p class="sechead__n">04</p>
+      <div><h2>관측 가이드</h2><p class="sechead__d">유성우·촬영·기상·은하수까지, 현장에서 바로 쓸 수 있는 내용만 정리했습니다.</p></div>
+      <p class="sechead__meta">8 편</p>
     </div>
     <div class="idx"><div class="idx__item"><span class="idx__cat">유성우</span><a href="/guides/geminids-2026.html"><span class="idx__title">2026 쌍둥이자리 유성우, 12월 14일 밤 몇 시에 어디서 볼까</span><span class="idx__desc">극대 시각이 한국 시간 밤 11시로 떨어지고 달도 10시 전에 지는, 몇 년 만에 만난 좋은 조건입니다. 시간대별 복사점 고도와 실제로 셀 수 있는 개수까지 정리했습니다.</span></a><span class="idx__meta">8분</span></div><div class="idx__item"><span class="idx__cat">관측 준비</span><a href="/guides/meteor-watching-basics.html"><span class="idx__title">유성우 처음 볼 때 준비물과 순서: 눈 적응부터 돗자리 각도까지</span><span class="idx__desc">장비가 없어도 됩니다. 다만 준비 없이 나가면 두 시간을 앉아 있다가 별 다섯 개 보고 들어오기 쉽습니다. 실제로 효과가 있는 것만 골랐습니다.</span></a><span class="idx__meta">6분</span></div><div class="idx__item"><span class="idx__cat">촬영</span><a href="/guides/meteor-photography-settings.html"><span class="idx__title">별똥별 사진 세팅: 폰과 카메라의 실제 값과 실패 이유</span><span class="idx__desc">유성은 1초 안팎으로 지나갑니다. 한 장에 담으려 하면 대부분 실패합니다. 연사 후 합성이라는 현실적인 방법과, 그때 쓰는 값들을 정리했습니다.</span></a><span class="idx__meta">7분</span></div><div class="idx__item"><span class="idx__cat">장소</span><a href="/guides/dark-sky-spots-korea.html"><span class="idx__title">서울에서 갈 수 있는 어두운 하늘 8곳: 차량 시간과 주의사항</span><span class="idx__desc">이동 시간, 고도, 예상 보틀 등급, 실제로 조심해야 할 것까지. 유성우 극대일에 어디로 갈지 정하는 데 필요한 정보만 담았습니다.</span></a><span class="idx__meta">7분</span></div><div class="idx__item"><span class="idx__cat">하늘 밝기</span><a href="/guides/bortle-scale.html"><span class="idx__title">보틀 등급(Bortle scale) 읽는 법과 우리 동네 하늘 판정</span><span class="idx__desc">1등급부터 9등급까지, 각 등급에서 실제로 무엇이 보이는지. 내가 사는 동네가 몇 등급인지 짐작하는 방법도 함께.</span></a><span class="idx__meta">6분</span></div><div class="idx__item"><span class="idx__cat">기상</span><a href="/guides/weather-for-stargazing.html"><span class="idx__title">구름량·시정·이슬점: 기상 데이터로 관측 성공률 높이기</span><span class="idx__desc">기상청 예보의 '맑음'과 실제 밤하늘은 다릅니다. 어떤 숫자를 봐야 하는지, 이 사이트의 판독기가 점수를 매기는 방식을 설명합니다.</span></a><span class="idx__meta">6분</span></div><div class="idx__item"><span class="idx__cat">달</span><a href="/guides/moonlight-guide.html"><span class="idx__title">달빛과 관측: 월령·월출·월몰을 계산해서 피하는 법</span><span class="idx__desc">유성우 관측에서 달은 최대의 변수입니다. 같은 유성우도 해마다 조건이 갈리는 이유와, 달이 있어도 볼 수 있는 방법을 정리했습니다.</span></a><span class="idx__meta">6분</span></div><div class="idx__item"><span class="idx__cat">은하수</span><a href="/guides/milky-way-korea.html"><span class="idx__title">한국에서 은하수 보는 시기와 방향: 3월부터 10월까지</span><span class="idx__desc">은하수는 사계절 내내 있지만, 우리은하 중심부가 보이는 건 봄부터 가을까지입니다. 한국 위도에서 중심부가 얼마나 올라오는지 계산해 봤습니다.</span></a><span class="idx__meta">6분</span></div></div>
     <p class="mt-3"><a href="/guides/">가이드 전체 보기 →</a></p>

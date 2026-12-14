@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14417c">
+<meta name="theme-color" content="#090e17">
 <title>Contact | Meteor Sky Radar</title>
 <meta name="description" content="How to report a bug, request a correction or suggest a new observing site.">
 <link rel="canonical" href="https://meteor-sky-radar.vercel.app/en/contact.html">
@@ -19,16 +19,22 @@
 <meta name="google-adsense-account" content="ca-pub-9322237054308441">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9322237054308441" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314417c'/%3E%3Cpath d='M23 8.5L13.5 18' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='20' r='2.2' fill='%23ffffff'/%3E%3Ccircle cx='25' cy='6.5' r='1.2' fill='%23ffffff' opacity='.75'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090e17'/%3E%3Ccircle cx='16' cy='16' r='9.4' fill='none' stroke='%23e2b764' stroke-width='1.1' opacity='.85'/%3E%3Ccircle cx='16' cy='16' r='5.4' fill='none' stroke='%23e2b764' stroke-width='.7' opacity='.35'/%3E%3Cpath d='M16 16L23 9' stroke='%23e2b764' stroke-width='1.3'/%3E%3Ccircle cx='16' cy='16' r='1.7' fill='%23e2b764'/%3E%3Ccircle cx='10.5' cy='20' r='1.4' fill='%236ea8fe'/%3E%3C/svg%3E">
+<script src="/assets/ui.js" defer></script>
 
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="notice"><div class="wrap"><span>Live weather from <b>Open-Meteo</b> · showers from <b>IMO 2026/27</b></span><span>Scores are computed in your browser · updated 14 Dec 2026</span></div></div><header class="hdr">
+<div class="tele"><div class="wrap"><span><span class="tele__dot"></span><b>OBSERVING CONSOLE</b> · live weather from Open-Meteo · showers from IMO 2026/27</span><span class="tele__r"><span>Meeus Sun &amp; Moon</span><span>14 Dec 2026</span><span>computed in your browser</span></span></div></div><header class="hdr">
   <div class="wrap hdr__in">
-    <a class="hdr__brand" href="/en/index.html"><svg class="hdr__mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#14417c"/><path d="M17.5 6.5L10 14" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="15.5" r="1.7" fill="#fff"/><circle cx="18.5" cy="5" r=".9" fill="#fff" opacity=".7"/></svg>Meteor Sky Radar<span>유성우 레이더</span></a>
+    <a class="hdr__brand" href="/en/index.html"><svg class="hdr__mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3" fill="none" stroke="#e2b764" stroke-width="1.1" opacity=".9"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#e2b764" stroke-width=".6" opacity=".35"/><path d="M12 12L18.6 5.4" stroke="#e2b764" stroke-width="1.3"/><circle cx="12" cy="12" r="1.5" fill="#e2b764"/><circle cx="16.4" cy="16" r="1.3" fill="#6ea8fe"/><path d="M2.6 12h1.8M21.4 12h-1.8M12 2.6v1.8M12 21.4v-1.8" stroke="#e2b764" stroke-width=".9" opacity=".55"/></svg><span>Meteor Sky Radar<em>유성우 레이더</em></span></a>
     <nav class="hdr__nav" aria-label="Main menu"><a href="/en/index.html#readout">Sky reader</a><a href="/en/index.html#showers">Calendar</a><a href="/en/index.html#spots">Dark skies</a><a href="/en/guides/">Guides</a><a href="/en/about.html">About</a></nav>
-    <div class="hdr__lang"><a href="/index.html" hreflang="ko" lang="ko">KO</a><span class="on">EN</span></div>
+    <div class="hdr__tools">
+      <button class="rl" id="redmode" type="button" aria-pressed="false" aria-label="Night red-light mode (keeps only red light on screen)" title="Night red-light mode (keeps only red light on screen)">
+        <span class="rl__lamp" aria-hidden="true"></span><span class="rl__txt">RED</span><span class="rl__state">OFF</span>
+      </button>
+      <div class="hdr__lang"><a href="/index.html" hreflang="ko" lang="ko">KO</a><span class="on">EN</span></div>
+    </div>
   </div>
 </header>
 <main id="main">
