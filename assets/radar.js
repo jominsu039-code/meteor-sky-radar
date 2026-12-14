@@ -27,7 +27,7 @@
       dusk: '천문박명 종료', dawn: '천문박명 시작', mw: '은하수 중심 최고 고도',
       moonImpactNone: '없음', moonImpactLow: '낮음', moonImpactMid: '보통', moonImpactHigh: '높음',
       moonSetBefore: '달이 어두워지기 전에 짐', moonNeverRise: '오늘 밤 달 뜨지 않음',
-      moonAbsent: '최적 시간대에 달이 없습니다', mwNone: '지평선 아래',
+      moonAbsent: '최적 시간대에 달이 없습니다', mwNone: '지평선 아래', moonAge: '월령',
       nowPeak: '지금 극대', peakPassed: '극대 시각',
       hour: '시각', score: '점수', judge: '판정', moonAlt: '달 고도', noData: '자료 없음',
       twilight: '박명', unitHour: '시간', unitMin: '분', hourShort: '시',
@@ -65,7 +65,7 @@
       dusk: 'Astronomical dusk', dawn: 'Astronomical dawn', mw: 'Galactic core max altitude',
       moonImpactNone: 'none', moonImpactLow: 'low', moonImpactMid: 'moderate', moonImpactHigh: 'high',
       moonSetBefore: 'Moon sets before dark', moonNeverRise: 'Moon stays down tonight',
-      moonAbsent: 'No Moon during the best hours', mwNone: 'below the horizon',
+      moonAbsent: 'No Moon during the best hours', mwNone: 'below the horizon', moonAge: 'Moon age',
       nowPeak: 'PEAKING NOW', peakPassed: 'Peak time',
       hour: 'Hour', score: 'Score', judge: 'Verdict', moonAlt: 'Moon alt', noData: 'no data',
       twilight: 'twilight', unitHour: 'h', unitMin: 'min', hourShort: '',
@@ -349,6 +349,7 @@
         '<div><span>' + t.moonrise + '</span><b>' + riseTxt + '</b></div>' +
         '<div><span>' + t.moonset + '</span><b>' + setTxt + '</b></div>' +
         '<div><span>' + t.moonAlt + '</span><b>' + round(m.maxAlt, 0) + '°</b></div>' +
+        '<div><span>' + t.moonAge + '</span><b>' + round(m.age, 1) + (LANG === 'ko' ? '일' : ' d') + '</b></div>' +
         '</div></div></div>';
     }
 
