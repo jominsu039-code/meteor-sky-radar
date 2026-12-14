@@ -322,9 +322,10 @@ def spots_rows(lang):
         why = sp["why_ko"] if lang == "ko" else sp["why_en"]
         care = sp["care_ko"] if lang == "ko" else sp["care_en"]
         btn = "이곳으로 판독" if lang == "ko" else "Read this spot"
+        alt = sp["alt"] if lang == "ko" else sp["alt"].replace("약 ", "~")
         rows += (f'<tr data-region="{sp["region_ko"].split()[0]}">'
                  f'<th scope="row">{name}<span class="idx__desc">{region}</span></th>'
-                 f'<td class="nowrap">{sp["alt"]}</td><td class="nowrap">{sp["bortle"]}</td>'
+                 f'<td class="nowrap">{alt}</td><td class="nowrap">{sp["bortle"]}</td>'
                  f'<td class="nowrap">{drive}</td>'
                  f'<td><span class="small">{why}</span><br><span class="small muted">{care}</span></td>'
                  f'<td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" '
