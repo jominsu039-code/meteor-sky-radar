@@ -401,9 +401,8 @@ def index_page(lang):
         count_txt = "8"
     else:
         title = "Can I see meteors tonight? | Meteor shower and Milky Way reader"
-        desc = ("Pick a location and read live cloud, precipitation, visibility and moonlight to get tonight's "
-                "observing grade and best hours. Includes the 2026–27 shower calendar, eight dark sky sites in Korea "
-                "and practical photography guides.")
+        desc = ("Read tonight's sky for your location: cloud, moonlight and visibility, an observing grade and "
+                "the best hours. Plus the 2026–27 shower calendar and dark sky sites in Korea.")
         kicker = "SKY READER · 2026–2027"
         h1 = "Can I see meteors tonight?"
         dek = ("Choose a location and the reader pulls live cloud cover, precipitation, visibility and moonlight, "
@@ -846,7 +845,7 @@ def static_page(lang, slug, title, desc, body_html, active=""):
 def not_found():
     path = "/404.html"
     html = head("ko", f"페이지를 찾을 수 없습니다 | {SITE_KO}",
-                "요청한 페이지가 없습니다.", path, "", "")
+                "요청한 페이지가 없습니다.", path, "", '<meta name="robots" content="noindex">\n')
     html += notice("ko") + header("ko", "")
     html += """
 <section class="wrap article">
@@ -910,14 +909,14 @@ def main():
     for g in EN_GUIDES:
         guide_page(g, "en", EN_GUIDES)
 
-    static_page("ko", "about", "소개", "유성우 레이더가 무엇을 계산하고 무엇을 계산하지 않는지.", ABOUT_KO, "about")
-    static_page("en", "about", "About", "What Meteor Sky Radar computes, and what it does not.", ABOUT_EN, "about")
-    static_page("ko", "terms", "이용약관", "서비스 이용 조건과 책임의 한계.", TERMS_KO)
-    static_page("en", "terms", "Terms of use", "Conditions of use and limitation of liability.", TERMS_EN)
-    static_page("ko", "privacy", "개인정보처리방침", "수집하는 정보, 외부 전송, 쿠키와 광고에 대한 안내.", PRIVACY_KO)
-    static_page("en", "privacy", "Privacy policy", "What we collect, third-party requests, cookies and advertising.", PRIVACY_EN)
-    static_page("ko", "contact", "문의", "오류 신고와 정정 요청 경로.", CONTACT_KO)
-    static_page("en", "contact", "Contact", "How to report a bug or request a correction.", CONTACT_EN)
+    static_page("ko", "about", "소개", "유성우 레이더가 계산하는 것과 계산하지 않는 것, 자료 출처와 운영 주체를 안내합니다.", ABOUT_KO, "about")
+    static_page("en", "about", "About", "What Meteor Sky Radar computes, what it does not, the data sources behind it and who runs it.", ABOUT_EN, "about")
+    static_page("ko", "terms", "이용약관", "서비스 이용 조건, 정보의 성격과 책임의 한계, 금지 행위와 광고 게재에 대한 약관입니다.", TERMS_KO)
+    static_page("en", "terms", "Terms of use", "Terms of use for Meteor Sky Radar: what the service is, the nature of the data, liability and advertising.", TERMS_EN)
+    static_page("ko", "privacy", "개인정보처리방침", "수집하는 정보, 기상 조회 시 외부 전송, 쿠키와 구글 애드센스 광고, 접속 기록에 대한 방침입니다.", PRIVACY_KO)
+    static_page("en", "privacy", "Privacy policy", "What we collect, the weather request sent to Open-Meteo, cookies and Google AdSense advertising.", PRIVACY_EN)
+    static_page("ko", "contact", "문의", "오류 신고, 계산값 정정 요청, 관측지 추가 요청을 보내는 방법을 안내합니다.", CONTACT_KO)
+    static_page("en", "contact", "Contact", "How to report a bug, request a correction or suggest a new observing site.", CONTACT_EN)
 
     not_found()
     sitemap()
