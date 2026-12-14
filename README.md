@@ -52,7 +52,7 @@ BASE_URL="https://your-domain.com" python3 build.py
 ## 검증
 
 ```bash
-# 내부 링크·sitemap 전수 확인
+# 내부 링크·sitemap 전수 확인 (로컬 전용 스크립트)
 python3 _dev/linkcheck.py
 
 # 디자인 레이어 감사
