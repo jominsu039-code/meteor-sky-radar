@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14417c">
+<title>보틀 등급(Bortle scale) 읽는 법과 우리 동네 하늘 판정 | 유성우 레이더</title>
+<meta name="description" content="1등급부터 9등급까지, 각 등급에서 실제로 무엇이 보이는지. 내가 사는 동네가 몇 등급인지 짐작하는 방법도 함께.">
+<link rel="canonical" href="https://meteor-sky-radar.vercel.app/guides/bortle-scale.html">
+<link rel="alternate" hreflang="ko" href="https://meteor-sky-radar.vercel.app/guides/bortle-scale.html">
+<link rel="alternate" hreflang="en" href="https://meteor-sky-radar.vercel.app/en/guides/bortle-scale-explained.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="유성우 레이더">
+<meta property="og:title" content="보틀 등급(Bortle scale) 읽는 법과 우리 동네 하늘 판정 | 유성우 레이더">
+<meta property="og:description" content="1등급부터 9등급까지, 각 등급에서 실제로 무엇이 보이는지. 내가 사는 동네가 몇 등급인지 짐작하는 방법도 함께.">
+<meta property="og:url" content="https://meteor-sky-radar.vercel.app/guides/bortle-scale.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-9322237054308441">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9322237054308441" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314417c'/%3E%3Cpath d='M23 8.5L13.5 18' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='20' r='2.2' fill='%23ffffff'/%3E%3Ccircle cx='25' cy='6.5' r='1.2' fill='%23ffffff' opacity='.75'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "보틀 등급(Bortle scale) 읽는 법과 우리 동네 하늘 판정", "description": "1등급부터 9등급까지, 각 등급에서 실제로 무엇이 보이는지. 내가 사는 동네가 몇 등급인지 짐작하는 방법도 함께.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "ko", "mainEntityOfPage": "https://meteor-sky-radar.vercel.app/guides/bortle-scale.html", "author": {"@type": "Organization", "name": "유성우 레이더"}, "publisher": {"@type": "Organization", "name": "유성우 레이더"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "보틀 등급은 공식 측정값인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 관측자가 주관적으로 판정하는 분류입니다. 같은 지역이라도 날씨와 시정에 따라 한 등급 차이가 납니다."}}, {"@type": "Question", "name": "SQM 측정기가 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "취미 수준에서는 필요 없습니다. 다만 정확한 값을 원하면 휴대폰 앱으로도 대략 측정할 수 있습니다."}}]}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="notice"><div class="wrap"><span>기상 <b>Open-Meteo</b> 실시간 · 유성우 <b>IMO 2026/2027</b> 기준</span><span>관측 판독은 접속한 브라우저에서 계산됩니다 · 기준일 2026-12-14</span></div></div><header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="hdr__brand" href="/index.html"><svg class="hdr__mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#14417c"/><path d="M17.5 6.5L10 14" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="15.5" r="1.7" fill="#fff"/><circle cx="18.5" cy="5" r=".9" fill="#fff" opacity=".7"/></svg>유성우 레이더<span>Meteor Sky Radar</span></a>
+    <nav class="hdr__nav" aria-label="주요 메뉴"><a href="/index.html#readout">관측 판독</a><a href="/index.html#showers">유성우 일정</a><a href="/index.html#spots">어두운 하늘</a><a href="/guides/" class="is-on">가이드</a><a href="/about.html">소개</a></nav>
+    <div class="hdr__lang"><span class="on">KO</span><a href="/en/index.html" hreflang="en" lang="en">EN</a></div>
+  </div>
+</header>
+<main id="main">
+
+<article class="wrap article">
+  <header class="article__head">
+    <p class="kicker">하늘 밝기 · 2026-12-10</p>
+    <h1>보틀 등급(Bortle scale) 읽는 법과 우리 동네 하늘 판정</h1>
+    <p class="dek">1등급부터 9등급까지, 각 등급에서 실제로 무엇이 보이는지. 내가 사는 동네가 몇 등급인지 짐작하는 방법도 함께.</p>
+    <div class="article__meta"><span>6분 읽기</span><span>유성우 수치: IMO 2026/2027 Meteor Shower Calendar · 기상: Open-Meteo · 달·태양 계산: 이 사이트</span></div>
+  </header>
+  <nav class="toc" aria-label="목차">
+    <strong>목차</strong>
+    <ol><li><a href="#s1">우리 동네 판정하는 법</a></li><li><a href="#s2">등급이 유성 개수에 미치는 영향</a></li><li><a href="#s3">등급을 올리는 작은 방법</a></li></ol>
+  </nav>
+  <div class="prose">
+    <p>보틀 등급은 2001년 천문가 존 보틀이 만든 밤하늘 밝기 분류입니다. 1등급이 가장 어둡고 9등급이 도심 한복판입니다. 유성우 관측지로 3~4등급 이하를 권하는 이유를 이 표로 이해할 수 있습니다.</p>
+<div class="table-wrap"><table><caption>보틀 등급별로 실제 보이는 것</caption><thead><tr><th>등급</th><th>육안 한계등급</th><th>은하수</th><th>해당 지역 예</th></tr></thead><tbody><tr><td>1</td><td>7.6~8.0</td><td>구조와 암흑대까지 선명</td><td>아타카마, 나미브랜드</td></tr><tr><td>2</td><td>7.1~7.5</td><td>여름 은하수 뚜렷, 그림자 생김</td><td>영양 일부, 뉴질랜드 남섬</td></tr><tr><td>3</td><td>6.6~7.0</td><td>은하수 중심부 구조 식별</td><td>안반데기, 태기산, 만항재</td></tr><tr><td>4</td><td>6.1~6.5</td><td>은하수 띠 형태로 보임</td><td>제주 고지, 가평 산간</td></tr><tr><td>5</td><td>5.6~6.0</td><td>은하수 흐릿하지만 보임</td><td>화악터널, 지방 소도시 외곽</td></tr><tr><td>6</td><td>5.1~5.5</td><td>은하수 겨우, 천정만</td><td>수도권 외곽</td></tr><tr><td>7</td><td>4.6~5.0</td><td>은하수 거의 안 보임</td><td>성남·수원 외곽</td></tr><tr><td>8</td><td>4.1~4.5</td><td>일부 밝은 별만</td><td>서울 외곽 아파트</td></tr><tr><td>9</td><td>4.0 이하</td><td>별 30~40개</td><td>서울 도심, 강남</td></tr></tbody></table></div>
+<h2 id="s1">우리 동네 판정하는 법</h2>
+<p>측정 장비 없이도 짐작할 수 있습니다. 북쪽 하늘에서 작은곰자리의 별을 몇 개까지 셀 수 있는지 보면 됩니다.</p>
+<ul><li>북극성부터 국자 끝까지 7개가 모두 보이고, 그 사이 흐린 별까지 보인다 → 4등급 이하</li><li>국자 7개는 보이지만 사이 별이 안 보인다 → 5~6등급</li><li>북극성만 겨우 보인다 → 7등급 이상</li></ul>
+<p>또 하나는 은하수입니다. 여름 자정에 남쪽 하늘에 은하수 띠가 보이면 5등급 이하, 띠 안쪽 암흑대까지 보이면 3등급 이하입니다. 서울에서는 은하수가 보이지 않습니다.</p>
+<h2 id="s2">등급이 유성 개수에 미치는 영향</h2>
+<p>육안 한계등급이 1등급 떨어지면 보이는 별 수는 약 2.5배 줄어듭니다. 유성은 그보다 덜하지만, 6등급에서 4등급으로 떨어지면 시간당 개수가 3분의 1 수준이 됩니다. ZHR 150짜리 유성우도 도심에서는 시간당 5개 정도로 보이는 이유입니다.</p>
+<div class="callout"><p>보틀 4등급과 3등급의 차이는 생각보다 큽니다. 4등급에서는 은하수가 '있구나' 하는 정도이고, 3등급에서는 구조가 보입니다. 1시간 더 운전할 가치가 있는지 판단하는 기준이 됩니다.</p></div>
+<h2 id="s3">등급을 올리는 작은 방법</h2>
+<ul><li>가로등 근처를 피합니다. 100m만 떨어져도 눈부심이 크게 줄어듭니다.</li><li>관측 방향의 지평선에 도시가 없는 쪽을 고릅니다.</li><li>달이 없는 날을 고릅니다. 보름달은 하늘을 2~3등급 밝게 만듭니다.</li><li>눈이 적응한 뒤에는 차량 헤드라이트가 지나갈 때 손으로 가립니다.</li></ul>
+<div class="faq"><details><summary>보틀 등급은 공식 측정값인가요?</summary><p>아닙니다. 관측자가 주관적으로 판정하는 분류입니다. 같은 지역이라도 날씨와 시정에 따라 한 등급 차이가 납니다.</p></details><details><summary>SQM 측정기가 필요한가요?</summary><p>취미 수준에서는 필요 없습니다. 다만 정확한 값을 원하면 휴대폰 앱으로도 대략 측정할 수 있습니다.</p></details></div>
+  </div>
+  <footer class="article__foot">
+    <h3>이어서 읽기</h3>
+    <ul class="related"><li><a href="/guides/geminids-2026.html">2026 쌍둥이자리 유성우, 12월 14일 밤 몇 시에 어디서 볼까</a></li><li><a href="/guides/meteor-watching-basics.html">유성우 처음 볼 때 준비물과 순서: 눈 적응부터 돗자리 각도까지</a></li><li><a href="/guides/meteor-photography-settings.html">별똥별 사진 세팅: 폰과 카메라의 실제 값과 실패 이유</a></li></ul>
+    <p class="mt-3"><a href="/guides/">가이드 전체 목록 →</a></p>
+    <p class="disclaimer">이 글의 수치는 발표된 예보·천문 자료를 기준으로 하며, 실제 관측 결과는 날씨와 장소에 따라 달라집니다. 관측 전에 최신 예보를 다시 확인하세요.</p>
+  </footer>
+</article>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__brand">유성우 레이더<span>Meteor Sky Radar</span></div>
+    <div class="ftr__links"><a href="/index.html#readout">관측 판독</a><a href="/index.html#showers">유성우 일정</a><a href="/index.html#spots">관측지</a><a href="/guides/">가이드</a><a href="/about.html">소개</a><a href="/terms.html">이용약관</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">문의</a><a href="/en/index.html">English</a></div>
+    <p class="ftr__note">유성우 레이더는 공개된 천문·기상 자료를 정리해 관측 판독을 돕는 정보 서비스입니다. 기상 예보는 Open-Meteo, 유성우 수치는 국제유성기구(IMO) 자료를 기준으로 하며, 달·태양 위치와 월출·월몰은 브라우저에서 계산합니다. 예보와 계산값은 참고용이므로 실제 관측 여부는 현장 조건에 따릅니다. © 2026 유성우 레이더</p>
+  </div>
+</footer>
+</body>
+</html>

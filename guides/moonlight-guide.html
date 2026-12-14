@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14417c">
+<title>달빛과 관측: 월령·월출·월몰을 계산해서 피하는 법 | 유성우 레이더</title>
+<meta name="description" content="유성우 관측에서 달은 최대의 변수입니다. 같은 유성우도 해마다 조건이 갈리는 이유와, 달이 있어도 볼 수 있는 방법을 정리했습니다.">
+<link rel="canonical" href="https://meteor-sky-radar.vercel.app/guides/moonlight-guide.html">
+<link rel="alternate" hreflang="ko" href="https://meteor-sky-radar.vercel.app/guides/moonlight-guide.html">
+<link rel="alternate" hreflang="en" href="https://meteor-sky-radar.vercel.app/en/guides/moon-phases-and-meteor-showers.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="유성우 레이더">
+<meta property="og:title" content="달빛과 관측: 월령·월출·월몰을 계산해서 피하는 법 | 유성우 레이더">
+<meta property="og:description" content="유성우 관측에서 달은 최대의 변수입니다. 같은 유성우도 해마다 조건이 갈리는 이유와, 달이 있어도 볼 수 있는 방법을 정리했습니다.">
+<meta property="og:url" content="https://meteor-sky-radar.vercel.app/guides/moonlight-guide.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-9322237054308441">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9322237054308441" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314417c'/%3E%3Cpath d='M23 8.5L13.5 18' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='20' r='2.2' fill='%23ffffff'/%3E%3Ccircle cx='25' cy='6.5' r='1.2' fill='%23ffffff' opacity='.75'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "달빛과 관측: 월령·월출·월몰을 계산해서 피하는 법", "description": "유성우 관측에서 달은 최대의 변수입니다. 같은 유성우도 해마다 조건이 갈리는 이유와, 달이 있어도 볼 수 있는 방법을 정리했습니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "ko", "mainEntityOfPage": "https://meteor-sky-radar.vercel.app/guides/moonlight-guide.html", "author": {"@type": "Organization", "name": "유성우 레이더"}, "publisher": {"@type": "Organization", "name": "유성우 레이더"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "보름달이면 아예 못 보나요?", "acceptedAnswer": {"@type": "Answer", "text": "그렇지는 않습니다. 밝은 유성은 보입니다. ZHR 150짜리 유성우라면 보름달 아래에서도 시간당 10~20개는 보입니다. 다만 기대치는 크게 낮춰야 합니다."}}, {"@type": "Question", "name": "달이 지는 시각은 어떻게 알 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 사이트 판독기 결과에 월출·월몰이 나옵니다. 날짜를 '내일 밤'으로 바꾸면 다음 날 값도 볼 수 있습니다."}}, {"@type": "Question", "name": "신월(삭)은 언제인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 12월은 9일, 2027년 1월은 8일이 삭입니다. 삭 전후 며칠이 유성우 관측에 가장 좋습니다."}}]}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="notice"><div class="wrap"><span>기상 <b>Open-Meteo</b> 실시간 · 유성우 <b>IMO 2026/2027</b> 기준</span><span>관측 판독은 접속한 브라우저에서 계산됩니다 · 기준일 2026-12-14</span></div></div><header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="hdr__brand" href="/index.html"><svg class="hdr__mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#14417c"/><path d="M17.5 6.5L10 14" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="15.5" r="1.7" fill="#fff"/><circle cx="18.5" cy="5" r=".9" fill="#fff" opacity=".7"/></svg>유성우 레이더<span>Meteor Sky Radar</span></a>
+    <nav class="hdr__nav" aria-label="주요 메뉴"><a href="/index.html#readout">관측 판독</a><a href="/index.html#showers">유성우 일정</a><a href="/index.html#spots">어두운 하늘</a><a href="/guides/" class="is-on">가이드</a><a href="/about.html">소개</a></nav>
+    <div class="hdr__lang"><span class="on">KO</span><a href="/en/index.html" hreflang="en" lang="en">EN</a></div>
+  </div>
+</header>
+<main id="main">
+
+<article class="wrap article">
+  <header class="article__head">
+    <p class="kicker">달 · 2026-12-08</p>
+    <h1>달빛과 관측: 월령·월출·월몰을 계산해서 피하는 법</h1>
+    <p class="dek">유성우 관측에서 달은 최대의 변수입니다. 같은 유성우도 해마다 조건이 갈리는 이유와, 달이 있어도 볼 수 있는 방법을 정리했습니다.</p>
+    <div class="article__meta"><span>6분 읽기</span><span>유성우 수치: IMO 2026/2027 Meteor Shower Calendar · 기상: Open-Meteo · 달·태양 계산: 이 사이트</span></div>
+  </header>
+  <nav class="toc" aria-label="목차">
+    <strong>목차</strong>
+    <ol><li><a href="#s1">2026~2027 주요 유성우의 달 조건</a></li><li><a href="#s2">달이 떠 있어도 보는 방법</a></li><li><a href="#s3">월령 계산은 어떻게 하나</a></li><li><a href="#s4">달과 유성우, 자주 묻는 것</a></li></ol>
+  </nav>
+  <div class="prose">
+    <p>보름달은 하늘을 2~3등급 밝게 만듭니다. 육안 한계등급이 그만큼 떨어지니 보이는 유성 수는 5분의 1 이하로 줄어듭니다. 그래서 유성우 극대일의 달 위상이 그해 관측 성패를 좌우합니다.</p>
+<h2 id="s1">2026~2027 주요 유성우의 달 조건</h2>
+<div class="table-wrap"><table><caption>극대 시각 기준 달 조명 (이 사이트에서 계산한 값)</caption><thead><tr><th>유성우</th><th>극대</th><th>달 조명</th><th>관측 조건</th></tr></thead><tbody><tr><td>쌍둥이자리</td><td>2026-12-14</td><td>약 25%</td><td>달이 21:52에 짐 — 좋음</td></tr><tr><td>작은곰자리</td><td>2026-12-22</td><td>약 98%</td><td>밤새 달이 떠 있음 — 나쁨</td></tr><tr><td>사분의자리</td><td>2027-01-04</td><td>약 12%</td><td>그믐달이 새벽에 뜸 — 좋음</td></tr><tr><td>사자자리(리리드)</td><td>2027-04-23</td><td>약 95%</td><td>보름 사흘 뒤 — 나쁨</td></tr><tr><td>물병자리 에타</td><td>2027-05-06</td><td>약 0%</td><td>삭 — 좋음</td></tr><tr><td>남쪽 물병자리 델타</td><td>2027-07-31</td><td>약 9%</td><td>그믐달 — 좋음</td></tr><tr><td>페르세우스자리</td><td>2027-08-13</td><td>약 87%</td><td>차오르는 달 — 보통</td></tr><tr><td>오리온자리</td><td>2027-10-22</td><td>약 58%</td><td>하현 무렵 — 보통</td></tr><tr><td>사자자리(레오니드)</td><td>2027-11-18</td><td>약 80%</td><td>기우는 달 — 나쁨</td></tr><tr><td>쌍둥이자리(2027)</td><td>2027-12-14</td><td>약 98%</td><td>보름달 — 나쁨</td></tr></tbody></table></div>
+<p>표를 보면 같은 쌍둥이자리 유성우도 2026년은 좋고 2027년은 나쁩니다. 유성우 자체는 매년 오지만 달이 매년 같은 자리에 있지는 않기 때문입니다.</p>
+<h2 id="s2">달이 떠 있어도 보는 방법</h2>
+<ol class="steps"><li>월출·월몰 시각을 확인합니다. 달이 지고 나서 관측하면 됩니다. 이 사이트 판독기에 시간이 나옵니다.</li><li>달이 지기 전이라면 달을 등지고 봅니다. 달 반대쪽 하늘은 상대적으로 어둡습니다.</li><li>달이 낮게 떠 있을 때는 그 방향의 지평선을 피하고 천정 쪽을 봅니다.</li><li>달이 밝아도 밝은 유성은 그대로 보입니다. 개수는 줄지만 화려한 불덩이는 나옵니다.</li></ol>
+<h2 id="s3">월령 계산은 어떻게 하나</h2>
+<p>월령은 삭(달과 태양의 황경이 같아지는 순간)부터의 시간을 일 단위로 나타낸 값입니다. 평균 29.53일 주기로 0일에 삭, 7.4일에 상현, 14.8일에 망, 22.1일에 하현이 됩니다. 이 사이트는 태양과 달의 위치를 브라우저에서 직접 계산해 위상과 조명 비율, 월출·월몰 시각을 구합니다.</p>
+<div class="callout"><p>월출·월몰 시각은 위도에 따라 달라집니다. 같은 날 서울과 부산의 월출 시각이 10분 이상 차이 날 수 있으니, 관측지 좌표로 계산해야 정확합니다.</p></div>
+<h2 id="s4">달과 유성우, 자주 묻는 것</h2>
+<div class="faq"><details><summary>보름달이면 아예 못 보나요?</summary><p>그렇지는 않습니다. 밝은 유성은 보입니다. ZHR 150짜리 유성우라면 보름달 아래에서도 시간당 10~20개는 보입니다. 다만 기대치는 크게 낮춰야 합니다.</p></details><details><summary>달이 지는 시각은 어떻게 알 수 있나요?</summary><p>이 사이트 판독기 결과에 월출·월몰이 나옵니다. 날짜를 '내일 밤'으로 바꾸면 다음 날 값도 볼 수 있습니다.</p></details><details><summary>신월(삭)은 언제인가요?</summary><p>2026년 12월은 9일, 2027년 1월은 8일이 삭입니다. 삭 전후 며칠이 유성우 관측에 가장 좋습니다.</p></details></div>
+  </div>
+  <footer class="article__foot">
+    <h3>이어서 읽기</h3>
+    <ul class="related"><li><a href="/guides/geminids-2026.html">2026 쌍둥이자리 유성우, 12월 14일 밤 몇 시에 어디서 볼까</a></li><li><a href="/guides/meteor-watching-basics.html">유성우 처음 볼 때 준비물과 순서: 눈 적응부터 돗자리 각도까지</a></li><li><a href="/guides/meteor-photography-settings.html">별똥별 사진 세팅: 폰과 카메라의 실제 값과 실패 이유</a></li></ul>
+    <p class="mt-3"><a href="/guides/">가이드 전체 목록 →</a></p>
+    <p class="disclaimer">이 글의 수치는 발표된 예보·천문 자료를 기준으로 하며, 실제 관측 결과는 날씨와 장소에 따라 달라집니다. 관측 전에 최신 예보를 다시 확인하세요.</p>
+  </footer>
+</article>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__brand">유성우 레이더<span>Meteor Sky Radar</span></div>
+    <div class="ftr__links"><a href="/index.html#readout">관측 판독</a><a href="/index.html#showers">유성우 일정</a><a href="/index.html#spots">관측지</a><a href="/guides/">가이드</a><a href="/about.html">소개</a><a href="/terms.html">이용약관</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">문의</a><a href="/en/index.html">English</a></div>
+    <p class="ftr__note">유성우 레이더는 공개된 천문·기상 자료를 정리해 관측 판독을 돕는 정보 서비스입니다. 기상 예보는 Open-Meteo, 유성우 수치는 국제유성기구(IMO) 자료를 기준으로 하며, 달·태양 위치와 월출·월몰은 브라우저에서 계산합니다. 예보와 계산값은 참고용이므로 실제 관측 여부는 현장 조건에 따릅니다. © 2026 유성우 레이더</p>
+  </div>
+</footer>
+</body>
+</html>

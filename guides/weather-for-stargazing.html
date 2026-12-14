@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14417c">
+<title>구름량·시정·이슬점: 기상 데이터로 관측 성공률 높이기 | 유성우 레이더</title>
+<meta name="description" content="기상청 예보의 '맑음'과 실제 밤하늘은 다릅니다. 어떤 숫자를 봐야 하는지, 이 사이트의 판독기가 점수를 매기는 방식을 설명합니다.">
+<link rel="canonical" href="https://meteor-sky-radar.vercel.app/guides/weather-for-stargazing.html">
+<link rel="alternate" hreflang="ko" href="https://meteor-sky-radar.vercel.app/guides/weather-for-stargazing.html">
+<link rel="alternate" hreflang="en" href="https://meteor-sky-radar.vercel.app/en/guides/korea-weather-for-stargazing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="유성우 레이더">
+<meta property="og:title" content="구름량·시정·이슬점: 기상 데이터로 관측 성공률 높이기 | 유성우 레이더">
+<meta property="og:description" content="기상청 예보의 '맑음'과 실제 밤하늘은 다릅니다. 어떤 숫자를 봐야 하는지, 이 사이트의 판독기가 점수를 매기는 방식을 설명합니다.">
+<meta property="og:url" content="https://meteor-sky-radar.vercel.app/guides/weather-for-stargazing.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-9322237054308441">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9322237054308441" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314417c'/%3E%3Cpath d='M23 8.5L13.5 18' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='20' r='2.2' fill='%23ffffff'/%3E%3Ccircle cx='25' cy='6.5' r='1.2' fill='%23ffffff' opacity='.75'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "구름량·시정·이슬점: 기상 데이터로 관측 성공률 높이기", "description": "기상청 예보의 '맑음'과 실제 밤하늘은 다릅니다. 어떤 숫자를 봐야 하는지, 이 사이트의 판독기가 점수를 매기는 방식을 설명합니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "ko", "mainEntityOfPage": "https://meteor-sky-radar.vercel.app/guides/weather-for-stargazing.html", "author": {"@type": "Organization", "name": "유성우 레이더"}, "publisher": {"@type": "Organization", "name": "유성우 레이더"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "기상청 예보와 이 사이트 숫자가 다른데요?", "acceptedAnswer": {"@type": "Answer", "text": "이 사이트는 유럽 중기예보센터 모델을 쓰는 Open-Meteo 데이터를 사용합니다. 기상청은 자체 모델이라 값이 다를 수 있습니다. 둘 다 확인하고 더 보수적인 쪽을 따르는 게 안전합니다."}}, {"@type": "Question", "name": "별이 보이는데 구름량이 80%라고 나옵니다.", "acceptedAnswer": {"@type": "Answer", "text": "구름량은 하늘 전체 비율이라 그렇습니다. 하늘이 트인 부분이 있으면 유성은 보입니다. 다만 은하수 촬영에는 불리합니다."}}]}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="notice"><div class="wrap"><span>기상 <b>Open-Meteo</b> 실시간 · 유성우 <b>IMO 2026/2027</b> 기준</span><span>관측 판독은 접속한 브라우저에서 계산됩니다 · 기준일 2026-12-14</span></div></div><header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="hdr__brand" href="/index.html"><svg class="hdr__mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#14417c"/><path d="M17.5 6.5L10 14" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="15.5" r="1.7" fill="#fff"/><circle cx="18.5" cy="5" r=".9" fill="#fff" opacity=".7"/></svg>유성우 레이더<span>Meteor Sky Radar</span></a>
+    <nav class="hdr__nav" aria-label="주요 메뉴"><a href="/index.html#readout">관측 판독</a><a href="/index.html#showers">유성우 일정</a><a href="/index.html#spots">어두운 하늘</a><a href="/guides/" class="is-on">가이드</a><a href="/about.html">소개</a></nav>
+    <div class="hdr__lang"><span class="on">KO</span><a href="/en/index.html" hreflang="en" lang="en">EN</a></div>
+  </div>
+</header>
+<main id="main">
+
+<article class="wrap article">
+  <header class="article__head">
+    <p class="kicker">기상 · 2026-12-09</p>
+    <h1>구름량·시정·이슬점: 기상 데이터로 관측 성공률 높이기</h1>
+    <p class="dek">기상청 예보의 '맑음'과 실제 밤하늘은 다릅니다. 어떤 숫자를 봐야 하는지, 이 사이트의 판독기가 점수를 매기는 방식을 설명합니다.</p>
+    <div class="article__meta"><span>6분 읽기</span><span>유성우 수치: IMO 2026/2027 Meteor Shower Calendar · 기상: Open-Meteo · 달·태양 계산: 이 사이트</span></div>
+  </header>
+  <nav class="toc" aria-label="목차">
+    <strong>목차</strong>
+    <ol><li><a href="#s1">1. 구름량 (cloud cover)</a></li><li><a href="#s2">2. 강수확률 (precipitation probability)</a></li><li><a href="#s3">3. 시정 (visibility)</a></li><li><a href="#s4">4. 이슬점 여유 (기온 − 이슬점)</a></li><li><a href="#s5">판독기 점수는 이렇게 계산합니다</a></li><li><a href="#s6">예보를 읽는 요령</a></li></ol>
+  </nav>
+  <div class="prose">
+    <p>관측 실패의 가장 큰 원인은 장비가 아니라 날씨입니다. 그런데 일반 예보는 낮 시간대를 기준으로 만들어져서 밤하늘 사정을 정확히 알려 주지 않습니다. 밤 관측에는 네 가지 숫자를 봐야 합니다.</p>
+<h2 id="s1">1. 구름량 (cloud cover)</h2>
+<p>전체 하늘에서 구름이 차지하는 비율입니다. 30% 이하면 관측에 거의 문제가 없고, 60%를 넘으면 유성을 놓칠 확률이 급격히 올라갑니다. 문제는 구름의 종류입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>구름 유형</th><th>유성 관측에 미치는 영향</th></tr></thead><tbody><tr><td>권운(높고 얇은 구름)</td><td>별은 보이지만 흐릿해짐. 은하수 촬영에는 치명적</td></tr><tr><td>고적운·층적운</td><td>하늘이 얼룩덜룩. 밝은 유성만 보임</td></tr><tr><td>층운(낮게 깔린 구름)</td><td>관측 불가</td></tr><tr><td>안개</td><td>시정 급감. 장비 결로까지 겹침</td></tr></tbody></table></div>
+<h2 id="s2">2. 강수확률 (precipitation probability)</h2>
+<p>비나 눈이 올 확률입니다. 10%만 되어도 구름이 끼어 있을 가능성이 높습니다. 20%를 넘으면 다른 날을 잡는 편이 낫습니다. 겨울에는 눈이 오지 않아도 구름이 두껍게 끼는 경우가 많아 구름량과 함께 봐야 합니다.</p>
+<h2 id="s3">3. 시정 (visibility)</h2>
+<p>얼마나 멀리까지 보이는지를 나타내는 값입니다. 미세먼지나 안개가 있으면 10km 아래로 떨어집니다. 밤하늘에서는 시정이 20km 이상이면 좋은 상태, 10km 아래면 하늘이 뿌옇게 보입니다. 봄철 황사와 겨울 미세먼지는 유성 관측에 직접적인 타격을 줍니다.</p>
+<h2 id="s4">4. 이슬점 여유 (기온 − 이슬점)</h2>
+<p>기온과 이슬점의 차이입니다. 이 값이 2도 이내로 좁혀지면 렌즈와 망원경에 김이 낍니다. 사진을 찍는다면 이 수치가 가장 중요합니다. 5도 이상이면 안심해도 됩니다.</p>
+<h2 id="s5">판독기 점수는 이렇게 계산합니다</h2>
+<div class="table-wrap"><table><caption>관측 적합도 점수 가중치</caption><thead><tr><th>항목</th><th>가중치</th><th>설명</th></tr></thead><tbody><tr><td>구름량</td><td>70%</td><td>가장 결정적. 0%면 만점, 100%면 0점. 70%를 넘으면 점수에 0.7을 곱함</td></tr><tr><td>달빛</td><td>12%</td><td>달이 떠 있을 때 조명 비율과 고도로 최대 75% 감점</td></tr><tr><td>강수확률</td><td>10%</td><td>0%면 만점</td></tr><tr><td>시정</td><td>8%</td><td>25km 이상이면 만점</td></tr></tbody></table></div>
+<p>70점 이상이면 최적, 45~69점은 보통, 44점 이하는 관측 어려움으로 표시합니다. 점수는 시간대별로 매기고, 그중 가장 좋은 연속 구간을 '최적 시간대'로 보여 줍니다.</p>
+<div class="callout"><p>같은 날 서울과 안반데기의 점수가 크게 다를 수 있습니다. 산지는 구름이 걸리거나 걷히는 패턴이 도시와 다르기 때문에, 반드시 갈 좌표로 다시 판독하세요.</p></div>
+<h2 id="s6">예보를 읽는 요령</h2>
+<ul><li>하루 전 예보보다 3~6시간 전 예보가 정확합니다. 당일 저녁에 다시 확인하세요.</li><li>구름량이 50%대라면 시간대별 그래프를 보세요. 한두 시간만 걷히는 경우가 많습니다.</li><li>겨울에는 새벽에 구름이 걷히는 패턴이 흔합니다. 자정 이후를 노려보세요.</li><li>여름 장마철(6월 하순~7월 중순)은 예보가 잘 맞지 않습니다. 이 시기는 유성우도 적습니다.</li></ul>
+<div class="faq"><details><summary>기상청 예보와 이 사이트 숫자가 다른데요?</summary><p>이 사이트는 유럽 중기예보센터 모델을 쓰는 Open-Meteo 데이터를 사용합니다. 기상청은 자체 모델이라 값이 다를 수 있습니다. 둘 다 확인하고 더 보수적인 쪽을 따르는 게 안전합니다.</p></details><details><summary>별이 보이는데 구름량이 80%라고 나옵니다.</summary><p>구름량은 하늘 전체 비율이라 그렇습니다. 하늘이 트인 부분이 있으면 유성은 보입니다. 다만 은하수 촬영에는 불리합니다.</p></details></div>
+  </div>
+  <footer class="article__foot">
+    <h3>이어서 읽기</h3>
+    <ul class="related"><li><a href="/guides/geminids-2026.html">2026 쌍둥이자리 유성우, 12월 14일 밤 몇 시에 어디서 볼까</a></li><li><a href="/guides/meteor-watching-basics.html">유성우 처음 볼 때 준비물과 순서: 눈 적응부터 돗자리 각도까지</a></li><li><a href="/guides/meteor-photography-settings.html">별똥별 사진 세팅: 폰과 카메라의 실제 값과 실패 이유</a></li></ul>
+    <p class="mt-3"><a href="/guides/">가이드 전체 목록 →</a></p>
+    <p class="disclaimer">이 글의 수치는 발표된 예보·천문 자료를 기준으로 하며, 실제 관측 결과는 날씨와 장소에 따라 달라집니다. 관측 전에 최신 예보를 다시 확인하세요.</p>
+  </footer>
+</article>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__brand">유성우 레이더<span>Meteor Sky Radar</span></div>
+    <div class="ftr__links"><a href="/index.html#readout">관측 판독</a><a href="/index.html#showers">유성우 일정</a><a href="/index.html#spots">관측지</a><a href="/guides/">가이드</a><a href="/about.html">소개</a><a href="/terms.html">이용약관</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">문의</a><a href="/en/index.html">English</a></div>
+    <p class="ftr__note">유성우 레이더는 공개된 천문·기상 자료를 정리해 관측 판독을 돕는 정보 서비스입니다. 기상 예보는 Open-Meteo, 유성우 수치는 국제유성기구(IMO) 자료를 기준으로 하며, 달·태양 위치와 월출·월몰은 브라우저에서 계산합니다. 예보와 계산값은 참고용이므로 실제 관측 여부는 현장 조건에 따릅니다. © 2026 유성우 레이더</p>
+  </div>
+</footer>
+</body>
+</html>
